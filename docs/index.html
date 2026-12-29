@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9edff">
+  <meta name="description" content="Lookahead: Smart Cube Trainer. Your smart cube, your solves, your progress.">
+  <title>Lookahead: Smart Cube Trainer</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <script type="module" crossorigin src="./assets/index-D2JSopoe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DPqMNLhu.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="frame" id="frame">
+      <canvas class="celebration" id="celebration" aria-hidden="true" hidden></canvas>
+
+      <section class="page active" id="page-home">
+        <button class="player-chip" data-page="profile" type="button"><span class="avatar" id="top-avatar"></span><span><span id="home-name"></span><i class="week-dots" id="week-dots" role="img"></i></span></button>
+        <div class="corner-actions">
+          <button class="corner-button" data-page="solver" type="button"><i aria-hidden="true">✦</i>Quick Solve</button>
+          <button class="corner-button" data-page="profile" data-profile-open="record" type="button"><i aria-hidden="true">≡</i>Records</button>
+          <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+        </div>
+        <button class="home-device" id="home-cube-connect" type="button" aria-label="Cube settings">
+          <span class="pedestal" aria-hidden="true"></span>
+          <span class="cube-stage"><div class="cube-3d home-cube" id="home-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div></span>
+          <span class="device-pill"><i class="status-dot" id="home-cube-dot"></i><b id="home-cube-state">Device</b></span>
+          <span class="device-note"><span id="home-cube-caption">Tap for cube settings</span> · <span id="home-cube-subcaption">GAN smart cube · Bluetooth</span></span>
+        </button>
+        <button class="home-card card-solve" data-page="timer" type="button"><img class="card-art" src="./assets/art-solve-CvNIAEgy.webp" alt="" draggable="false"><b>Solve!</b><small>Official WCA 3×3×3</small><span class="card-numbers"><span><small>BEST</small><strong id="home-pb">—</strong></span><span><small>AO5</small><strong id="home-ao5">—</strong></span></span></button>
+        <button class="home-card card-training" data-page="practice" type="button"><img class="card-art" src="./assets/art-train-BJ3xruYx.webp" alt="" draggable="false"><b>Train!</b><small>Phases, drills, cases, F2L, cross</small></button>
+        <button class="home-card card-learn" data-page="hub" type="button"><img class="card-art" src="./assets/art-learn-UOyNVwiZ.webp" alt="" draggable="false"><b>Learn!</b><small id="home-learn">Step by step</small></button>
+        <button class="home-card card-games" data-page="games" type="button"><img class="card-art" src="./assets/art-games-CAPEja06.webp" alt="" draggable="false"><b>Games!</b><small>Rush and Flow</small></button>
+        <form class="welcome" id="welcome" autocomplete="off">
+          <h1>Lookahead</h1><p>Smart Cube Trainer</p>
+          <label>Your name<input id="welcome-name" type="text" maxlength="32" autocapitalize="words" enterkeyhint="done" spellcheck="false"></label>
+          <div><button class="pill-button" id="welcome-connect" type="button"></button><button class="start-button" type="submit">Start</button></div>
+          <small id="welcome-note" role="status"></small>
+          <a class="web-only" data-android-app target="_blank" rel="noopener">There is an Android app, too ›</a>
+        </form>
+        <nav class="home-dock" aria-label="More">
+          <button id="home-today" data-page="plan" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#17a97f"/><circle cx="18" cy="18" r="10.500" fill="#fff"/><circle cx="18" cy="18" r="6" fill="#ff5f5f"/><circle cx="18" cy="18" r="2" fill="#fff"/></svg><span>Daily Training</span></button>
+          <button data-page="skins" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 32 11v15L18 34 4 26V11z" fill="#7a4fe0"/><path d="M18 3 32 11 18 19 4 11z" fill="#ffd23f"/><path d="M4 11l14 8v15L4 26z" fill="#ff5f8f"/><path d="M32 11l-14 8v15l14-8z" fill="#35b7ff"/><path d="M18 19v15M4 11l14 8 14-8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Skins</span></button>
+          <button data-page="mail" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="7" width="32" height="23" rx="5" fill="#2a86ee"/><path d="M4 28l10-9h8l10 9" fill="#1668d8"/><path d="M3 10.500l15 11 15-11" fill="#8fd0ff" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></svg><span>Mail</span><em id="mail-dot" hidden></em></button>
+          <button class="dock-bubble" id="mail-bubble" data-page="mail" type="button" hidden></button>
+        </nav>
+      </section>
+
+      <section class="page stage" id="page-timer" data-view="ready" data-mode="wca" data-tab="timer">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span id="stage-title">Solve!</span></button>
+          <div class="header-actions">
+            <span class="cube-type" id="cube-type">3×3×3</span>
+            <button class="corner-button" id="open-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="timer-connection-label">Cube not connected</span><em class="status-dot" id="timer-connection-dot"></em></button>
+            <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+          </div>
+        </header>
+
+        <div id="timer-layout">
+          <nav class="training-rail" aria-label="Training sections">
+          <button class="rail-item" data-training="timer" type="button">Phase</button>
+          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
+          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
+          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
+          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
+        </nav>
+
+          <aside class="glass bests-panel">
+            <h3>PERSONAL BESTS</h3>
+            <div class="best-row"><span>Single</span><b id="bests-single">—</b></div>
+            <div class="best-row"><span>AO5</span><b id="bests-ao5">—</b></div>
+            <div class="best-row"><span>AO12</span><b id="bests-ao12">—</b></div>
+            <div class="best-row"><span>AO50</span><b id="bests-ao50">—</b></div>
+            <div class="best-row"><span>AO100</span><b id="bests-ao100">—</b></div>
+            <button class="panel-link" data-page="profile" data-profile-open="record" type="button">View all records</button>
+          </aside>
+
+          <aside class="records-column">
+            <section class="glass records-panel">
+              <h3 id="timer-record-title">RECORDS</h3>
+              <div class="record-list" id="timer-record-list"></div>
+              <div class="record-list" id="alg-history"></div>
+            </section>
+            <section class="glass summary-panel">
+              <h3 class="summary-title">SUMMARY</h3>
+              <div class="summary-row wca-only"><span>BEST</span><b id="session-best">—</b></div>
+              <div class="summary-row"><span>AO5</span><b id="session-ao5">—</b></div>
+              <div class="summary-row wca-only"><span>AVG</span><b id="session-average">—</b></div>
+            </section>
+          </aside>
+
+          <div class="stage-status" id="stage-status"><span id="timer-hint">Connect your smart cube, then sync its state.</span></div>
+          <div class="alg-name"><b id="alg-title"></b><span id="alg-description"></span></div>
+
+          <button class="give-up" id="give-up" type="button">Give up</button>
+          <div class="floor" aria-hidden="true"></div>
+          <div class="cube-stage timer-cube-wrap">
+            <div class="cube-3d timer-cube" id="timer-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="turn-arrow" hidden></div><div class="turn-arrow" id="drill-arrow" hidden></div></div>
+            <span class="cube-shadow" aria-hidden="true"></span>
+            <button class="reset-view" id="reset-view" type="button" aria-label="Reset cube view">⟲ Reset view</button>
+            <p class="course-hold" id="drill-hold" hidden></p>
+            <button class="tap-connect" id="timer-connect-overlay" type="button"><span>Tap to connect</span></button>
+          </div>
+
+          <div class="time-row">
+            <span class="state-tag" id="inspection-caption">Ready</span>
+            <button class="time-card" id="timer-hit" type="button" aria-label="Manual start or stop timer"><span class="timer-display" id="timer-display">00:00.000</span><span class="timer-display alg-timer" id="alg-timer">00:00.000</span></button>
+            <div class="course-pace" id="drill-pace" role="group" aria-label="Speed of the picture" hidden></div>
+            <button class="start-button" id="timer-start" type="button">Start</button>
+            <button class="start-button" id="alg-reset" type="button">Reset</button>
+          </div>
+          <div class="alg-case-card glass" id="alg-case-card"><div id="alg-case-picture"></div><p id="alg-case-note"></p></div>
+          <div class="alg-metrics">
+            <span>Steps <b id="alg-run-steps">—</b></span><span>TPS <b id="alg-run-tps">—</b></span><span>Best <b id="alg-best">—</b></span><span>Average <b id="alg-average">—</b></span><span>Avg TPS <b id="alg-tps">—</b></span>
+          </div>
+          <p class="start-hint"><span id="timer-mode-hint">Turn any side to start</span><span id="alg-hint">Connect your GAN cube. Turn the first move to start.</span></p>
+
+          <div class="alg-tracker">
+            <div class="alg-tracker-head"><span id="alg-step-label">READY</span><b id="alg-step-count">0 / 0</b></div>
+            <div class="trainer-demo" id="alg-step-list" aria-live="polite"></div><div id="drill-moves"></div>
+            <div class="alg-step-feedback" id="alg-step-feedback"></div>
+          </div>
+
+          <div class="scramble-sheet">
+            <span class="orientation-chip" id="orientation-chip">White top · Green front</span>
+            <div class="scramble-tab"><span id="scramble-method-title">WCA Scramble</span><span class="scramble-tag" id="scramble-state">Connect cube to verify scramble</span></div>
+            <div class="scramble-body">
+              <div class="scramble-progress" id="scramble-progress" role="list" aria-label="Live scramble move progress" aria-live="polite"></div>
+              <div class="scramble-feedback" id="scramble-feedback" aria-live="assertive"></div>
+            </div>
+          </div>
+          <button class="method-bar practice-bar" data-training="phase" type="button"><span>Phase:<b id="practice-method-label">Full solve</b></span><span class="method-change">Change</span></button>
+          <button class="alg-edit-open drill-cube-toggle drill-watch" id="drill-watch" type="button">Watch it</button>
+          <button class="alg-edit-open drill-cube-toggle" id="drill-cube-toggle" type="button" aria-pressed="true">Cube: the case</button>
+          <button class="alg-edit-open" id="alg-edit-open" type="button">✎ Change algorithm</button>
+          <button class="method-bar alg-bar" id="open-alg-picker" type="button"><span>Algorithm:<b id="alg-bar-name"></b></span><span class="method-change">Change</span></button>
+
+          <div class="phase-panel glass">
+            <div class="phase-panel-head"><h3>Train one phase</h3><span>The timer stops by itself when the phase is done. Cross color = your bottom color.</span></div>
+            <div class="freehand-choice" id="freehand-choice" role="radiogroup" aria-label="Scramble"><b>Scramble</b><button type="button" role="radio" data-freehand="">Follow the moves</button><button type="button" role="radio" data-freehand="1">Mix it yourself</button><small id="freehand-note"></small></div>
+            <div class="phase-goals">
+          <button class="practice-type-card phase-goal" data-practice-type="phase-cross" data-practice-label="Cross only"><b>Cross</b><small>Stops when your cross is done</small></button>
+          <button class="practice-type-card phase-goal" data-practice-type="phase-f2l" data-practice-label="F2L only"><b>F2L</b><small>Cross is done for you. Stops after 4 pairs</small></button>
+          <button class="practice-type-card phase-goal" data-practice-type="phase-ls" data-practice-label="Last pair only"><b>Last pair</b><small>Stops when F2L is complete</small></button>
+          <button class="practice-type-card phase-goal" data-practice-type="phase-oll" data-practice-label="OLL only"><b>OLL</b><small>Stops when the top is one color</small></button>
+          <button class="practice-type-card phase-goal" data-practice-type="phase-pll" data-practice-label="PLL only"><b>PLL</b><small>Stops when the cube is solved</small></button>
+            </div>
+            <div class="phase-panel-head"><h3>Full solves from a scramble method</h3><span>Practice results never count towards WCA records.</span></div>
+            <div class="practice-type-grid" id="practice-type-grid">
+          <button class="practice-type-card selected" data-practice-type="333" data-practice-label="Full solve"><span class="practice-type-code">00</span><b>Full solve</b><small>Full random-state 3×3 scramble</small></button>
+          <button class="practice-type-card" data-practice-type="pll" data-practice-label="PLL"><span class="practice-type-code">01</span><b>PLL</b><small>Permute the last layer</small></button>
+          <button class="practice-type-card" data-practice-type="oll" data-practice-label="OLL"><span class="practice-type-code">02</span><b>OLL</b><small>Orient the last layer</small></button>
+          <button class="practice-type-card" data-practice-type="lsll2" data-practice-label="Last slot + last layer"><span class="practice-type-code">03</span><b>Last slot + last layer</b><small>Finish F2L and the last layer</small></button>
+          <button class="practice-type-card" data-practice-type="ll" data-practice-label="Last layer"><span class="practice-type-code">04</span><b>Last layer</b><small>Random last-layer cases</small></button>
+          <button class="practice-type-card" data-practice-type="zbll" data-practice-label="ZBLL"><span class="practice-type-code">05</span><b>ZBLL</b><small>Zero-move last-layer finish</small></button>
+          <button class="practice-type-card" data-practice-type="coll" data-practice-label="COLL"><span class="practice-type-code">06</span><b>COLL</b><small>Orient and permute last-layer corners</small></button>
+          <button class="practice-type-card" data-practice-type="cll" data-practice-label="CLL"><span class="practice-type-code">07</span><b>CLL</b><small>Corner permutation and orientation</small></button>
+          <button class="practice-type-card" data-practice-type="ell" data-practice-label="ELL"><span class="practice-type-code">08</span><b>ELL</b><small>Permute the last-layer edges</small></button>
+          <button class="practice-type-card" data-practice-type="2gll" data-practice-label="2GLL"><span class="practice-type-code">09</span><b>2GLL</b><small>Two-generator last layer</small></button>
+          <button class="practice-type-card" data-practice-type="zzll" data-practice-label="ZZLL"><span class="practice-type-code">10</span><b>ZZLL</b><small>ZZ last-layer cases</small></button>
+          <button class="practice-type-card" data-practice-type="zbls" data-practice-label="ZBLS"><span class="practice-type-code">11</span><b>ZBLS</b><small>Last slot before ZBLL</small></button>
+          <button class="practice-type-card" data-practice-type="eols" data-practice-label="EOLS"><span class="practice-type-code">12</span><b>EOLS</b><small>Last slot, edges already good</small></button>
+          <button class="practice-type-card" data-practice-type="wvls" data-practice-label="WVLS"><span class="practice-type-code">13</span><b>WVLS</b><small>Winter Variation last slot</small></button>
+          <button class="practice-type-card" data-practice-type="vls" data-practice-label="VLS"><span class="practice-type-code">14</span><b>VLS</b><small>Varied last-slot cases</small></button>
+          <button class="practice-type-card" data-practice-type="f2l" data-practice-label="Cross solved"><span class="practice-type-code">15</span><b>Cross solved</b><small>Practice F2L from a solved cross</small></button>
+          <button class="practice-type-card" data-practice-type="eoline" data-practice-label="EOLine"><span class="practice-type-code">16</span><b>EOLine</b><small>Starts with the line done</small></button>
+          <button class="practice-type-card" data-practice-type="eocross" data-practice-label="EO Cross"><span class="practice-type-code">17</span><b>EO Cross</b><small>Cross done, edges all good</small></button>
+          <button class="practice-type-card" data-practice-type="easyc" data-practice-label="Easy cross" data-practice-length="3"><span class="practice-type-code">18</span><b>Easy cross</b><small>Cross in a short solution</small></button>
+          <button class="practice-type-card" data-practice-type="easyxc" data-practice-label="Easy xcross" data-practice-length="4"><span class="practice-type-code">19</span><b>Easy xcross</b><small>Cross plus first pair</small></button>
+        </div>
+          </div>
+        </div>
+
+        <section class="timer-result-screen" id="timer-result-screen" hidden>
+          <nav class="training-rail result-rail" aria-label="Training sections">
+          <button class="rail-item" data-training="timer" type="button">Phase</button>
+          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
+          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
+          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
+          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
+        </nav>
+
+          <aside class="glass result-records">
+            <h3 id="result-record-title">RECORDS</h3>
+            <div class="record-table-head"><span></span><span>Time</span><span>Steps</span><span>TPS</span></div>
+            <div class="record-list" id="result-record-list"></div>
+          </aside>
+          <div class="glass result-averages">
+            <div class="summary-row"><span>AO5</span><b id="result-session-ao5">—</b></div>
+            <div class="summary-row"><span>AVG</span><b id="result-session-average">—</b></div>
+          </div>
+
+          <p class="result-cube-name" id="result-cube-name">—</p>
+          <div class="result-ring-stage">
+            <div class="phase-ring" id="phase-ring" aria-hidden="true"></div>
+            <div id="phase-ring-labels"></div>
+            <div class="cube-stage"><div class="cube-3d result-cube" id="result-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div></div>
+          </div>
+
+          <div class="solve-result-card" id="solve-result" hidden>
+            <span class="state-tag finished-tag">Finished</span>
+            <p class="result-skip" id="result-skip"></p>
+            <div class="time-card"><div class="solve-result-time" id="result-time">00:00.000</div></div>
+            <div class="solve-result-stats" id="result-metric-strip">
+              <div><small>Steps</small><b id="result-steps">—</b></div>
+              <div><small>TPS</small><b id="result-tps">—</b></div>
+              <div><small>Fluency</small><b id="result-fluency">—</b></div>
+            </div>
+            <p class="result-focus" id="result-focus" hidden></p>
+            <button class="pill-button step-button" id="result-step-button" type="button">Step</button>
+            <p class="result-save"><span id="result-save-status">Saved locally</span> · <span id="result-mode">WCA RESULT</span> · <span id="result-title">Solve complete</span></p>
+            <p class="result-metric-note" id="result-metric-note">Move metrics appear when move data was captured for this solve.</p>
+          </div>
+
+          <aside class="glass result-analysis" id="result-analysis">
+            <h3>CFOP solution analysis</h3>
+            <div class="result-phase-head"><span></span><span>Time</span><span>Steps</span><span>TPS</span></div>
+            <div id="result-phase-list"></div>
+            <button class="result-review" id="result-review" type="button" hidden></button>
+            <p class="result-phase-note" id="result-phase-note">Phase analysis appears when reliable milestone data is available.</p>
+            <button class="pill-button close-analysis" id="result-step-close" type="button">Close</button>
+          </aside>
+
+          <div class="result-actions">
+            <button class="glossy-button" id="result-exit-button" data-page="home" type="button">EXIT</button>
+            <button class="glossy-button" id="result-replay-button" type="button">Replay</button>
+            <button class="start-button" id="result-next-button" type="button">Start</button>
+          </div>
+          <button class="solve-help-open" id="result-solve-help" data-page="solver" type="button" hidden>Show me how to solve it ›</button>
+          <p class="result-hint" id="result-next-hint">Turn any side to start</p>
+          <div class="result-foot"><button id="result-again-button" type="button">Repeat scramble</button><details class="result-scramble"><summary>View Scramble Algorithm</summary><p id="result-scramble-text">—</p></details></div>
+          <button class="method-bar practice-bar" data-training="phase" type="button"><span>Phase:<b id="result-method-label">Full solve</b></span><span class="method-change">Change</span></button>
+        </section>
+      </section>
+
+      <section class="page" id="page-profile">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Player</span></button></header>
+        <section class="profile-tab-panel active" id="profile-tab-overview">
+          <div class="profile-card">
+            <div class="profile-identity"><span class="avatar large" id="profile-avatar"></span><div><h1 id="profile-name"></h1><p id="profile-country">3×3×3</p></div><button class="profile-edit" id="profile-edit" type="button"><i aria-hidden="true">✎</i> Edit</button></div>
+            <div class="profile-body">
+              <button class="rating" id="rating" type="button"><span class="rating-head"><b id="rating-number">—</b><small id="rating-label">Overall rating</small></span><span id="rating-chart"></span></button>
+              <dl class="profile-stats">
+                <div><dt>Average</dt><dd id="profile-average">—</dd></div>
+                <div><dt>Best</dt><dd id="profile-pb">—</dd></div>
+                <div><dt>TPS</dt><dd id="profile-tps">—</dd></div>
+                <div><dt>Steps</dt><dd id="profile-steps">—</dd></div>
+                <div><dt>Fluency</dt><dd id="profile-fluency">—</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="cube-stage profile-cube-stage"><div class="cube-3d profile-cube" id="profile-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div></div>
+        </section>
+        <section class="profile-tab-panel table-sheet" id="profile-tab-record" hidden>
+          <div class="average-row"><span>AO5 <b id="snapshot-ao5">—</b></span><span>AO12 <b id="snapshot-ao12">—</b></span><span>AO50 <b id="snapshot-ao50">—</b></span><em id="solve-total-label">0 solves</em><button class="record-ai" id="open-reports" type="button">AI reports</button></div>
+          <div class="solve-table-wrap"><table class="record-table"><thead><tr id="record-head"></tr></thead><tbody id="solve-table-body"></tbody></table><button class="pill-button record-more" id="record-more" type="button" hidden></button></div>
+        </section>
+        <section class="profile-tab-panel table-sheet" id="profile-tab-career" hidden>
+          <div class="career-scroll">
+            <div class="career-grid">
+              <div><b id="career-pb">—</b><small>Best</small></div>
+              <div><b id="career-average">—</b><small>Average</small></div>
+              <div><b id="career-count">—</b><small>WCA solves</small></div>
+              <div><b id="career-ao3">—</b><small>Best AO3</small></div>
+              <div><b id="career-ao5">—</b><small>Best AO5</small></div>
+              <div><b id="career-ao10">—</b><small>Best AO10</small></div>
+              <div><b id="career-ao50">—</b><small>Best AO50</small></div>
+              <div><b id="career-ao100">—</b><small>Best AO100</small></div>
+              <div><b id="career-days">—</b><small>Days practiced</small></div>
+              <div><b id="career-row">—</b><small>Days in a row</small></div>
+              <div><b id="career-practice">—</b><small>Practice solves</small></div>
+              <div><b id="career-steps">—</b><small>Average steps</small></div>
+              <div><b id="career-tps">—</b><small>Average TPS</small></div>
+              <div><b id="career-fluency">—</b><small>Average fluency</small></div>
+            </div>
+            <h3>RECENT WCA TIMES</h3><div class="chart-wrap" id="solve-chart"></div>
+            <h3>MY CUBE</h3><div id="career-cubes" class="career-cube-list"></div>
+          </div>
+        </section>
+        <section class="profile-tab-panel table-sheet" id="profile-tab-analysis" hidden><div class="career-scroll" id="weak-points"></div></section>
+        <section class="profile-tab-panel table-sheet" id="profile-tab-cases" hidden><div class="career-scroll" id="case-stats"></div></section>
+        <section class="profile-tab-panel table-sheet" id="profile-tab-reports" hidden><div class="average-row"><button class="record-ai" id="close-reports" type="button">‹ Record</button><b>AI reports</b><span class="report-asks">Report about <button class="record-ai" type="button" data-report-now="week">This week</button><button class="record-ai" type="button" data-report-now="year">This year</button></span></div><div class="career-scroll" id="ai-reports"></div></section>
+        <div class="profile-tabs" role="tablist" aria-label="Player profile sections">
+          <button class="profile-tab active" data-profile-tab="overview" role="tab" aria-selected="true">OVERVIEW</button>
+          <button class="profile-tab" data-profile-tab="record" role="tab" aria-selected="false">RECORD</button>
+          <button class="profile-tab" data-profile-tab="career" role="tab" aria-selected="false">CAREER</button>
+          <button class="profile-tab" data-profile-tab="analysis" role="tab" aria-selected="false">ANALYSIS</button>
+          <button class="profile-tab" data-profile-tab="cases" role="tab" aria-selected="false">CASES</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-skins">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Skins</span></button><div class="header-actions look-jump"><button class="corner-button" type="button" data-look-jump="skin">Skins</button><button class="corner-button" type="button" data-look-jump="effect">Effects</button><button class="corner-button" type="button" data-look-jump="theme">Environments</button></div></header>
+        <div class="look-preview"><div class="cube-stage" aria-hidden="true"><div class="cube-3d" id="settings-cube"></div></div><b id="look-name"></b><div class="look-controls"><button type="button" id="look-pause" aria-pressed="false"></button><button type="button" id="look-mute" aria-pressed="false"></button></div></div>
+        <div class="panel look-panel" id="look-panel">
+          <h2 id="look-skin">Skins</h2>
+          <div class="skin-gallery" id="skin-gallery" role="radiogroup" aria-labelledby="look-skin"></div>
+          <h2 id="look-effect">Effects</h2>
+          <p class="settings-intro">Goes with any skin.<span class="effect-off"> Turn on Animations in Settings, Motion to see it.</span></p>
+          <div class="skin-gallery" id="effect-gallery" role="radiogroup" aria-labelledby="look-effect"></div>
+          <h2 id="look-theme">Environments</h2>
+          <div class="theme-gallery" id="theme-gallery" role="radiogroup" aria-labelledby="look-theme"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-mail">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Mail</span></button></header>
+        <div class="mail-list" id="mail-list"></div>
+        <article class="panel mail-letter" id="mail-letter" aria-live="polite"></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span >Settings</span></button></header>
+        <nav class="settings-nav" role="tablist" aria-label="Settings sections">
+          <button type="button" role="tab" data-settings-tab="cube" aria-selected="true"><i aria-hidden="true">◫</i>Cube</button>
+          <button type="button" role="tab" data-settings-tab="solving" aria-selected="false"><i aria-hidden="true">♪</i>Sound</button>
+          <button type="button" role="tab" data-settings-tab="motion" aria-selected="false"><i aria-hidden="true">≈</i>Motion</button>
+          <button type="button" role="tab" data-settings-tab="ai" aria-selected="false"><i aria-hidden="true">★</i>AI Analysis</button>
+          <button type="button" role="tab" data-settings-tab="data" aria-selected="false"><i aria-hidden="true">⇩</i>Backup</button>
+          <button type="button" role="tab" data-settings-tab="about" aria-selected="false"><i aria-hidden="true">↻</i>Updates<em id="settings-update-dot" hidden></em></button>
+        </nav>
+        <div class="settings-panels">
+          <article class="panel settings-panel" data-settings-panel="cube">
+            <h2>Your smart cube</h2>
+            <p class="settings-intro">Connect, sync, choose which colors face you, or straighten the picture.</p>
+            <div class="settings-actions"><button class="pill-button primary" id="open-cube-settings" type="button">Connection &amp; orientation</button></div>
+            <label class="setting-row"><span class="setting-copy"><b>Show the case in Alg Drills</b><small>Off: the 3D cube shows your real cube instead.</small></span><input type="checkbox" id="setting-drill-case" checked><span class="setting-switch"></span></label>
+            <label class="setting-row"><span class="setting-copy"><b>ZBLL <em class="setting-tag">advanced</em></b><small>For experts: one algorithm for the whole last layer. Adds a third computer solver to the replay, and 472 algorithms to the Algorithm Memorizer.</small></span><input type="checkbox" id="setting-zbll"><span class="setting-switch"></span></label>
+          </article>
+          <article class="panel settings-panel" data-settings-panel="solving" hidden>
+            <h2>Sound effects</h2>
+            <label class="setting-row"><span class="setting-copy"><b>Cube turns</b><small>A clack for every turn. Tap a sound below to hear it.</small></span><input type="checkbox" id="setting-sound-turns" checked><span class="setting-switch"></span></label>
+            <div class="choice-row" id="cube-sound" role="radiogroup" aria-label="Cube sound"><button type="button" role="radio" data-cube-sound="real"><b>Real cube</b><small>Recorded</small></button><button type="button" role="radio" data-cube-sound="made"><b>Studio</b><small>Made by the app</small></button></div>
+            <label class="setting-row"><span class="setting-copy"><b>Solve finished</b><small>A short chime when your cube is solved.</small></span><input type="checkbox" id="setting-sound-solved" checked><span class="setting-switch"></span></label>
+            <label class="setting-row"><span class="setting-copy"><b>Confetti</b><small>A pop and a small cheer for a new best or a reached goal.</small></span><input type="checkbox" id="setting-sound-cheer" checked><span class="setting-switch"></span></label>
+            <h2>Inspection sounds</h2>
+            <label class="setting-row"><span class="setting-copy"><b>Start</b><small>A short “dink” when the inspection begins.</small></span><input type="checkbox" id="setting-cue-start" checked><span class="setting-switch"></span></label>
+            <label class="setting-row"><span class="setting-copy"><b>8 seconds left</b><small>A voice says “8 seconds”.</small></span><input type="checkbox" id="setting-cue-eight" checked><span class="setting-switch"></span></label>
+            <label class="setting-row"><span class="setting-copy"><b>3 seconds left</b><small>A voice says “3 seconds”.</small></span><input type="checkbox" id="setting-cue-twelve" checked><span class="setting-switch"></span></label>
+            <div class="choice-row" id="inspection-voice" role="radiogroup" aria-label="Voice"><button type="button" role="radio" data-voice="woman"><b>Woman</b><small>Tap to hear her</small></button><button type="button" role="radio" data-voice="man"><b>Man</b><small>Tap to hear him</small></button></div>
+            <label class="setting-row"><span class="setting-copy"><b>Time is up</b><small>A shaken cube at 0. Start within 2 seconds and you get +2. Later is a DNF.</small></span><input type="checkbox" id="setting-cue-fifteen" checked><span class="setting-switch"></span></label>
+            <label class="setting-row"><span class="setting-copy"><b>DNF</b><small>A low “dunk” when the 2 seconds are over, or when you give up.</small></span><input type="checkbox" id="setting-cue-seventeen" checked><span class="setting-switch"></span></label>
+            <div class="settings-actions"><button class="pill-button" id="test-inspection-cues">Test sounds</button></div>
+          </article>
+          <article class="panel settings-panel" data-settings-panel="motion" hidden>
+            <h2>Motion</h2>
+            <label class="setting-row"><span class="setting-copy"><b>Animations</b><small>Cube turns, effects, screen changes and confetti.</small></span><input type="checkbox" id="setting-motion" checked><span class="setting-switch"></span></label>
+            <h2>Background</h2>
+            <div class="choice-row" id="backdrop-choice" role="radiogroup" aria-label="Background"><button type="button" role="radio" data-backdrop="moving"><b>Moving</b><small>Slow clouds, stars and light</small></button><button type="button" role="radio" data-backdrop="still"><b>Still</b><small>Only the picture</small></button><button type="button" role="radio" data-backdrop="plain"><b>Plain</b><small>Just a color. Uses the least battery</small></button></div>
+            <div class="setting-row" id="screen-setting" hidden><span class="setting-copy"><b>Screen</b><small>Follow phone turns the app when your phone turns by itself.</small></span><span class="screen-ways" role="radiogroup" aria-label="Screen"><button type="button" role="radio" data-screen="landscape">Sideways</button><button type="button" role="radio" data-screen="portrait">Upright</button><button type="button" role="radio" data-screen="follow">Follow phone</button></span></div>
+            <div class="settings-actions"><button class="pill-button" data-page="skins" type="button">Skins, effects and environments</button></div>
+          </article>
+          <article class="panel settings-panel" data-settings-panel="ai" hidden>
+            <div class="coach-hello"><span data-coach-face="52"></span><div><h2><span data-coach>The coach</span>, your AI coach</h2><p class="settings-intro">Looks at your solves and tells you what to practice. Everything else in the app works without AI.</p></div></div>
+            <h2>Your AI key</h2>
+            <p class="settings-intro">His reviews are written by Google Gemini with your own key. Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. The key stays on this device and is never in a backup file.</p>
+            <input class="ai-key" id="ai-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini API key">
+            <div class="settings-actions"><button class="pill-button primary" id="ai-key-save" type="button">Save key</button><button class="pill-button danger" id="ai-key-remove" type="button" hidden>Remove key</button></div>
+            <p class="settings-intro" id="ai-key-note" role="status"></p>
+            <label class="setting-row"><span class="setting-copy"><b>Always get the weekly AI review</b><small>When this is off, nothing is sent unless you ask.</small></span><input type="checkbox" id="setting-weekly-review"><span class="setting-switch"></span></label>
+            <p class="settings-intro" id="weekly-note" role="status"></p>
+            <h2>What is sent</h2>
+            <p class="settings-intro">Your weekly and yearly reports in Mail are made on this device and send nothing. When you ask about a solve, a week or a year, its times, turn counts, stops and case names, your averages, habits and best solve, and what became of the last advice go to Google Gemini. With the weekly review on, the numbers of your week go there once a week, after Sunday: one try, never repeated. Never your name, dates or scrambles. On the free tier Google may use what is sent to improve its products.</p>
+          </article>
+          <article class="panel settings-panel" data-settings-panel="data" hidden>
+            <h2>Backup</h2>
+            <p class="settings-intro web-only">Your solves are kept in this browser, on this device. Deleting the browser’s site data deletes them, so save a backup now and then. The Android app can read it too.</p>
+            <p class="settings-intro android-only">The app saves a copy of everything by itself, once a day. If Google backup is on in your phone’s settings, that copy goes along with it, and comes back when you install Lookahead on a new phone.</p>
+            <label class="setting-row android-only"><span class="setting-copy"><b>Copy in Documents, too</b><small>In the folder Lookahead on this phone. It stays even if the app is deleted.</small></span><input type="checkbox" id="setting-folder-copy" checked><span class="setting-switch"></span></label>
+            <p class="settings-intro android-only" id="folder-note"></p>
+            <p class="settings-intro">You can also save a file yourself and keep it anywhere you like. Restoring adds to what is here and never removes anything.</p>
+            <div class="settings-actions"><button class="pill-button primary" id="backup-save" type="button">Save backup</button><button class="pill-button" id="backup-restore" type="button">Restore backup</button><input type="file" id="backup-file" accept=".json,.gz,application/json,application/gzip,application/x-gzip,text/plain,application/octet-stream" hidden></div>
+            <p class="settings-intro" id="backup-note"></p>
+            <details class="course-reset" id="course-reset"><summary>Start all courses over</summary>
+              <p class="settings-intro">The “Solve the cube” course and all four CFOP courses go back to the first lesson, as if nobody had used them. <b id="course-reset-now"></b> Solves, times, records and the algorithms you memorized stay. Your course progress isn’t deleted, only set aside.</p>
+              <div class="settings-actions"><input type="text" id="course-reset-word" aria-label="Type RESET to unlock the button" placeholder="Type RESET" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="pill-button" id="course-reset-go" type="button" disabled>Start over</button></div>
+              <p class="settings-intro" id="course-reset-kept" hidden></p>
+              <div class="settings-actions"><button class="pill-button primary" id="course-reset-back" type="button" hidden>Bring my progress back</button></div>
+            </details>
+          </article>
+          <article class="panel settings-panel" data-settings-panel="about" hidden>
+            <h2>Updates</h2>
+            <p class="settings-intro" id="update-note" role="status">The app looks for a new version once a day.</p>
+            <div class="settings-actions"><a class="pill-button primary" id="update-download" target="_blank" rel="noopener noreferrer" hidden>Download update</a><button class="pill-button android-only" id="update-check" type="button">Check now</button><a class="pill-button primary web-only" data-android-app target="_blank" rel="noopener">Get the Android app</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-rush" data-view="setup">
+        <div class="rush-sky" aria-hidden="true"></div>
+        <div class="rush-setup" id="rush-setup">
+          <header class="rush-head"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Alg Rush</span></button><span class="rush-best">BEST <b id="rush-best">0</b></span></header>
+          <aside class="rush-options">
+            <p>Solve the glowing case on your cube before it lands. Wrong turn? Take it back and go on, or start that case again. Your real cube never needs to be solved.</p>
+            <div class="rush-option"><span>Speed</span><div class="rush-choice" data-rush-option="speed"><button type="button" data-value="chill">Chill</button><button type="button" data-value="normal">Normal</button><button type="button" data-value="fast">Fast</button></div></div>
+            <div class="rush-option"><span>Show moves</span><div class="rush-choice" data-rush-option="hints"><button type="button" data-value="auto">When needed</button><button type="button" data-value="always">Always</button><button type="button" data-value="never">Never</button></div></div>
+            <div class="rush-option"><span>Sound</span><div class="rush-choice" data-rush-option="sound"><button type="button" data-value="on">On</button><button type="button" data-value="off">Off</button></div></div>
+            <button class="rush-start" id="rush-start" type="button">Start</button>
+            <small><span id="rush-count"></span><button type="button" id="rush-none">Clear all</button></small>
+          </aside>
+          <div class="rush-picker">
+            <div class="rush-tabs" id="rush-tabs" role="group" aria-label="Algorithm set"><button type="button" data-set="F2L">F2L</button><button type="button" data-set="OLL2">2-Look OLL</button><button type="button" data-set="PLL2">2-Look PLL</button><button type="button" data-set="OLL">OLL</button><button type="button" data-set="PLL">PLL</button><button type="button" data-set="CUSTOM">Custom</button></div>
+            <div class="rush-list" id="rush-list"></div>
+          </div>
+        </div>
+        <div class="rush-play" id="rush-play">
+          <div class="rush-field" id="rush-field" aria-hidden="true"></div>
+          <div class="rush-score"><small>SCORE</small><b id="rush-score">0</b><div class="rush-combo" id="rush-combo"><b>×1</b><span>0 combo</span></div></div>
+          <div class="rush-side"><div class="rush-lives" id="rush-lives"></div><button type="button" id="rush-pause">Ⅱ Pause</button><button type="button" id="rush-reset-view">⟲ Reset view</button></div>
+          <div class="rush-cube-stage" id="rush-cube-stage"><div class="rush-halo" aria-hidden="true"></div><div class="cube-3d rush-cube" id="rush-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div></div>
+          <div class="rush-now" id="rush-now"><div class="rush-line"><b id="rush-name"></b><span class="rush-say" id="rush-say" role="status"></span><button type="button" id="rush-hint">Show moves</button></div><div class="rush-moves" id="rush-moves"></div></div>
+          <canvas id="rush-canvas" aria-hidden="true"></canvas>
+          <div class="rush-shout" id="rush-shout" aria-live="polite"></div>
+          <div class="rush-count" id="rush-countdown" hidden></div>
+        </div>
+        <div class="rush-overlay" id="rush-overlay" hidden><section class="rush-card-panel" id="rush-panel"></section></div>
+      </section>
+
+      <section class="page" id="page-plan">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Daily Training</span></button></header>
+        <div class="glass plan-list"><h3>PICKED FOR YOU <span>Do any of them, or none</span></h3><div id="plan-items"></div></div>
+        <div class="glass plan-goal"><div id="plan-coach"></div><div id="checkup"></div><div id="plan-goal"></div></div>
+      </section>
+
+      <section class="page stage" id="page-trainer" data-tab="algorithm" data-mode="practice" data-view="ready" data-trainer="cases" data-phase="ready">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Training</span></button>
+          <div class="header-actions">
+            <button class="corner-button" id="trainer-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="trainer-connection-label">Cube not connected</span><em class="status-dot" id="trainer-connection-dot"></em></button>
+            <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+          </div>
+        </header>
+        <nav class="training-rail" aria-label="Training sections">
+          <button class="rail-item" data-training="timer" type="button">Phase</button>
+          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
+          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
+          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
+          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
+        </nav>
+        <aside class="records-column">
+          <section class="glass records-panel"><h3>Training Today</h3><div class="record-list" id="trainer-records"></div></section>
+          <section class="glass summary-panel"><div class="summary-row"><span>AVG</span><b id="trainer-average">—</b></div><button class="panel-link" id="trainer-stats" type="button">My stats</button></section>
+        </aside>
+        <div class="alg-name"><b id="trainer-title">PLL</b><span id="trainer-sub"></span></div>
+        <p class="start-hint" id="trainer-message" role="status"></p>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="cube-stage timer-cube-wrap">
+          <div class="cube-3d timer-cube" id="trainer-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="trainer-arrow" hidden></div></div>
+          <span class="cube-shadow" aria-hidden="true"></span>
+          <button class="reset-view" id="trainer-reset" type="button" aria-label="Reset cube view">⟲ Reset view</button>
+          <p class="course-hold" id="trainer-hold" hidden></p>
+        </div>
+        <div class="course-pieces trainer-pieces" id="trainer-pieces" aria-hidden="true" hidden></div>
+        <div class="time-row">
+          <span class="state-tag" id="trainer-tag">Ready</span>
+          <div class="time-card"><span class="timer-display" id="trainer-clock">00:00.000</span></div><div class="course-pace" id="trainer-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          <button class="start-button" id="trainer-go" type="button">Start</button>
+        </div>
+        <div class="alg-case-card glass" id="trainer-card" hidden></div>
+        <div class="alg-metrics" id="trainer-metrics"></div>
+        <div class="alg-tracker"><div class="alg-step-list" id="trainer-moves"></div><div class="alg-step-feedback" id="trainer-feedback" aria-live="polite"></div></div>
+        <button class="method-bar alg-bar" id="trainer-change" type="button"><span id="trainer-bar"></span><span id="trainer-about"></span><span class="method-change">Change</span></button>
+        <div class="phase-panel glass" id="trainer-panel"></div>
+      </section>
+
+      <section class="page stage" id="page-f2l" data-tab="algorithm" data-mode="practice" data-view="ready" data-trainer="f2l" data-phase="ready">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Training</span></button>
+          <div class="header-actions">
+            <button class="corner-button" id="f2l-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="f2l-connection-label">Cube not connected</span><em class="status-dot" id="f2l-connection-dot"></em></button>
+            <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+          </div>
+        </header>
+        <nav class="training-rail" aria-label="Training sections">
+          <button class="rail-item" data-training="timer" type="button">Phase</button>
+          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
+          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
+          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
+          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
+        </nav>
+        <aside class="records-column">
+          <section class="glass records-panel"><h3>Training Today</h3><div class="record-list" id="f2l-records"></div></section>
+          <section class="glass summary-panel"><div class="summary-row"><span>AVG</span><b id="f2l-average">—</b></div><button class="panel-link" id="f2l-stats" type="button">My stats</button></section>
+        </aside>
+        <div class="alg-name"><b id="f2l-title">One pair</b><span id="f2l-sub"></span></div>
+        <p class="start-hint" id="f2l-message" role="status"></p>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="cube-stage timer-cube-wrap">
+          <div class="cube-3d timer-cube" id="f2l-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="f2l-arrow" hidden></div></div>
+          <span class="cube-shadow" aria-hidden="true"></span>
+          <button class="reset-view" id="f2l-reset" type="button" aria-label="Reset cube view">⟲ Reset view</button>
+          <p class="course-hold" id="f2l-hold" hidden></p>
+        </div>
+        <div class="course-pieces trainer-pieces" id="f2l-pieces" aria-hidden="true" hidden></div>
+        <div class="time-row">
+          <span class="state-tag" id="f2l-tag">Ready</span>
+          <div class="time-card"><span class="timer-display" id="f2l-clock">00:00.000</span></div><div class="course-pace" id="f2l-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          <button class="start-button" id="f2l-go" type="button">Start</button>
+        </div>
+        <div class="alg-case-card glass" id="f2l-card" hidden></div>
+        <div class="alg-metrics" id="f2l-metrics"></div>
+        <div class="alg-tracker"><div class="alg-step-list" id="f2l-moves"></div><div class="alg-step-feedback" id="f2l-feedback" aria-live="polite"></div></div>
+        <button class="method-bar alg-bar" id="f2l-change" type="button"><span id="f2l-options"></span><span id="f2l-about"></span><span class="method-change">Change</span></button>
+        <div class="phase-panel glass" id="f2l-panel"></div>
+      </section>
+
+      <section class="page" id="page-hub">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Learn!</span></button><button class="book-button" id="hub-book" type="button"></button></header>
+        <div class="hub-paths" id="hub-paths"></div>
+      </section>
+
+      <section class="page stage" id="page-learn" data-tab="learn" data-mode="practice" data-view="ready" data-learn="home">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span class="path-name">Algorithm Memorizer</span></button>
+          <div class="learn-head"><b id="learn-title"></b><span class="learn-session" id="learn-session" role="img" hidden></span><span class="learn-steps" id="learn-steps"></span></div>
+          <div class="header-actions">
+            <button class="corner-button" id="learn-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="learn-connection-label">Cube not connected</span><em class="status-dot" id="learn-connection-dot"></em></button>
+            <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+          </div>
+        </header>
+        <nav class="training-rail learn-rail" aria-label="Algorithm Memorizer">
+          <button class="rail-item active" data-learn="home" type="button">Memorize</button>
+          <button class="rail-item" data-learn="cases" type="button">All algorithms</button>
+          <button class="rail-item" data-learn="mixups" type="button">Look-alikes</button>
+          <button class="rail-item" data-learn="book" type="button">My moves</button>
+        </nav>
+        <div class="glass learn-panel" id="learn-panel"></div>
+        <div class="learn-lesson">
+          <p class="learn-message" id="learn-message" role="status"></p>
+          <div class="learn-picture" id="learn-picture"></div>
+          <div class="cube-stage learn-stage"><div class="cube-3d timer-cube" id="learn-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div><span class="cube-shadow" aria-hidden="true"></span></div>
+          <div class="learn-side" id="learn-side"></div>
+          <div class="learn-chunks" id="learn-chunks"></div>
+          <div class="alg-step-feedback" id="learn-feedback" aria-live="polite"></div>
+          <div class="learn-buttons" id="learn-buttons"></div>
+        </div>
+      </section>
+
+      <section class="page stage" id="page-course" data-tab="learn" data-mode="practice" data-view="ready" data-course="home">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span class="path-name">Solve the cube</span></button>
+          <div class="lesson-top"><div class="course-head"><b id="course-title"></b><span id="course-count"></span></div><div class="course-track" id="course-track" role="img"></div></div>
+          <div class="header-actions">
+            <button class="corner-button" id="course-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="course-connection-label">Cube not connected</span><em class="status-dot" id="course-connection-dot"></em></button>
+            <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+          </div>
+        </header>
+        <div class="glass learn-panel" id="course-panel"></div>
+        <div class="course-lesson">
+          <div class="course-side">
+            <div class="cube-stage course-stage"><div class="cube-3d" id="course-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="course-arrow" hidden></div></div></div>
+            <p class="course-hold" id="course-hold" hidden></p>
+            <div class="course-pace" id="course-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          </div>
+          <div class="glass course-card">
+            <div class="course-strip" id="course-strip"></div>
+            <div class="course-pieces" id="course-pieces" aria-hidden="true" hidden></div>
+            <p class="course-tag" id="course-tag"></p>
+            <p class="course-note" id="course-note" role="status"></p>
+            <p class="course-text" id="course-text"></p>
+            <ol class="course-parts" id="course-parts"></ol>
+            <div class="course-moves" id="course-moves"></div>
+            <div class="course-buttons" id="course-buttons"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page stage" id="page-cfop" data-tab="learn" data-mode="practice" data-view="ready" data-course="home">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span class="path-name" id="cfop-name">CFOP</span></button>
+          <div class="lesson-top"><div class="course-head"><b id="cfop-title"></b><span id="cfop-count"></span></div><div class="course-track" id="cfop-track" role="img"></div></div>
+          <div class="header-actions">
+            <button class="corner-button" id="cfop-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="cfop-connection-label">Cube not connected</span><em class="status-dot" id="cfop-connection-dot"></em></button>
+            <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+          </div>
+        </header>
+        <div class="glass learn-panel" id="cfop-panel"></div>
+        <div class="course-lesson">
+          <div class="course-side">
+            <div class="cube-stage course-stage"><div class="cube-3d" id="cfop-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="cfop-arrow" hidden></div></div></div>
+            <p class="course-hold" id="cfop-hold" hidden></p>
+            <div class="course-pace" id="cfop-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          </div>
+          <div class="glass course-card">
+            <div class="course-strip" id="cfop-strip"></div>
+            <div class="course-pieces" id="cfop-pieces" aria-hidden="true" hidden></div>
+            <p class="course-tag" id="cfop-tag"></p>
+            <p class="course-note" id="cfop-note" role="status"></p>
+            <p class="course-text" id="cfop-text"></p>
+            <ol class="course-parts" id="cfop-parts"></ol>
+            <div class="course-moves" id="cfop-moves"></div>
+            <div class="course-buttons" id="cfop-buttons"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page stage" id="page-retry" data-tab="algorithm" data-mode="practice" data-view="ready" data-phase="look">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Try it again</span></button>
+          <div class="header-actions">
+            <button class="corner-button" id="retry-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="retry-connection-label">Cube not connected</span><em class="status-dot" id="retry-connection-dot"></em></button>
+          </div>
+        </header>
+        <aside class="records-column"><section class="glass records-panel"><h3>Times</h3><div class="record-list" id="retry-records"></div></section></aside>
+        <div class="alg-name"><b id="retry-title"></b><span id="retry-sub"></span></div>
+        <p class="start-hint" id="retry-message" role="status"></p>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="cube-stage timer-cube-wrap">
+          <div class="cube-3d timer-cube" id="retry-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="retry-arrow" hidden></div></div>
+          <span class="cube-shadow" aria-hidden="true"></span>
+          <button class="reset-view" id="retry-reset" type="button" aria-label="Reset cube view">⟲ Reset view</button>
+          <p class="course-hold" id="retry-hold" hidden></p>
+        </div>
+        <div class="course-pieces trainer-pieces" id="retry-pieces" aria-hidden="true" hidden></div>
+        <div class="time-row">
+          <span class="state-tag" id="retry-tag">Ready</span>
+          <div class="time-card"><span class="timer-display" id="retry-clock">00:00.000</span></div><div class="course-pace" id="retry-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          <button class="start-button" id="retry-go" type="button">Start over</button>
+        </div>
+        <button class="pill-button retry-watch" id="retry-watch" type="button">▶ Show me a short way</button>
+        <div class="alg-metrics" id="retry-metrics"></div>
+        <div class="alg-tracker"><div class="alg-step-list" id="retry-moves"></div><div class="alg-step-feedback" id="retry-feedback" aria-live="polite"></div></div>
+      </section>
+
+      <section class="page" id="page-games">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Games!</span></button></header>
+        <div class="games-list">
+          <button class="home-card game-card card-flow" data-page="flow" type="button"><img class="card-art" src="./assets/art-flow-BF6iTun7.webp" alt="" draggable="false"><b>Flow</b><small>One endless game. Read ahead and turn before the time runs out.</small><em id="games-flow-best"></em></button>
+          <button class="home-card game-card card-rush" data-page="rush" type="button"><img class="card-art" src="./assets/art-games-CAPEja06.webp" alt="" draggable="false"><b>Alg Rush</b><small>See the case, do the algorithm, before it reaches you.</small><em id="games-rush-best"></em></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-flow" data-phase="ready">
+        <i class="fl-quiet" id="flow-quiet"></i>
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Flow</span></button>
+          <div class="header-actions"><button class="corner-button" id="flow-sound" type="button"><i aria-hidden="true">♪</i><span id="flow-sound-label">Sound on</span></button><button class="corner-button" id="flow-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="flow-connection-label">Cube not connected</span><em class="status-dot" id="flow-connection-dot"></em></button><button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button></div>
+        </header>
+        <div class="fl-score"><b id="flow-score">0</b><span id="flow-note"></span></div>
+        <i class="fl-light" id="flow-light"></i>
+        <div class="cube-stage flow-stage"><div class="cube-3d timer-cube" id="flow-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div><span class="cube-shadow" aria-hidden="true"></span></div>
+        <div class="fl-lives" id="flow-lives" role="img"></div>
+        <div class="fl-times" id="flow-times">×1</div>
+        <div class="fl-lane" id="flow-lane">
+          <div class="fl-lane-row" id="flow-row"></div>
+          <div class="fl-lane-slot" id="flow-slot"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fl-lane-time" id="flow-clock"><i id="flow-time"></i></div>
+        </div>
+        <p class="fl-say" id="flow-say" role="status"></p>
+        <button class="start-button fl-go" id="flow-go" type="button">Connect cube</button>
+        <div class="fl-best" id="flow-best"></div>
+        <div class="fl-end" id="flow-end"></div>
+      </section>
+
+      <section class="page" id="page-solver" data-status="idle">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Quick Solve</span></button></header>
+        <div class="cube-stage solve-help-stage"><div class="cube-3d" id="solve-help-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="solve-help-arrow" hidden></div></div></div>
+        <button class="reset-view solve-help-reset" id="solve-help-reset" type="button">⟲ Reset view</button>
+        <div class="glass solve-help-panel" aria-live="polite">
+          <div class="when-offline"><b>Connect your cube</b><p>Quick Solve reads your cube and shows the shortest way it can find to solve it.</p><button class="pill-button primary" id="solve-help-connect" type="button">Connect cube</button></div>
+          <div class="when-idle"><b>Reading your cube…</b></div>
+          <div class="when-thinking"><b>Finding a solution…</b><p>The first one can take a few seconds.</p></div>
+          <div class="when-error"><b>That did not work</b><p id="solve-help-error"></p></div>
+          <div class="when-solved"><b>Solved!</b><p>Scramble your cube any way you like and a new solution appears.</p></div>
+          <div class="when-guiding"><small id="solve-help-left"></small><strong id="solve-help-next"></strong><div class="solve-help-track"><i id="solve-help-bar"></i></div><div class="solve-help-moves" id="solve-help-moves"></div></div>
+          <button class="pill-button" id="solve-help-again" type="button">New solution</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-replay">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Replay</span></button>
+          <div class="replay-who" id="replay-who" role="group" aria-label="Whose solve"><button type="button" data-who-solves="own" aria-pressed="true">My solve</button><button type="button" data-who-solves="computer" aria-pressed="false">Computer</button></div><div class="replay-tags"><span id="replay-kind">WCA</span><time id="replay-date"></time></div>
+          <button class="replay-delete" id="replay-delete" type="button">Delete</button><div class="replay-tabs" role="tablist" aria-label="Replay views"><button type="button" role="tab" data-replay-tab="replay">Breakdown</button><button type="button" role="tab" data-replay-tab="review">Review</button><button type="button" role="tab" data-replay-tab="modeling">Timeline</button><button type="button" role="tab" data-replay-tab="ai" id="replay-ai-tab">AI Review</button></div>
+        </header>
+        <div class="replay-body" id="replay-body" data-tab="replay">
+          <div class="replay-score">
+            <div class="replay-result"><small>result</small><b id="replay-time">—</b></div>
+            <div class="replay-metrics"><span><b id="replay-steps">—</b>Steps</span><span><b id="replay-tps">—</b>TPS</span><span title="Share of turns made without a hesitation"><b id="replay-fluency">—</b>Fluency</span><span title="Whole-cube rotations (x, y, z) from the gyroscope"><b id="replay-rotations">—</b>Rotations</span></div>
+          </div>
+          <span class="replay-cube-name" id="replay-cube-name"></span>
+          <div class="replay-cube-stage"><div class="cube-shadow"></div><div class="cube-3d replay-cube" id="replay-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div></div>
+          <button class="replay-look-reset" id="replay-look-reset" type="button" hidden>⟲ Normal view</button>
+          <button class="replay-enlarge" id="replay-enlarge" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+          <button class="replay-camera" id="replay-camera" type="button" aria-label="Film the cube" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM15 11l6-3.5v9L15 13"/></svg></button><div class="replay-cinema" id="replay-cinema" role="group" aria-label="What stays on screen" hidden></div>
+          <div class="replay-moves" id="film-moves" aria-hidden="true"></div><div class="replay-calls" id="film-calls" aria-hidden="true"></div><div class="replay-big-top"><b id="replay-big-clock">00:00.000</b><span id="replay-big-pace"></span></div>
+          <button class="replay-big-close" id="replay-big-close" type="button" aria-label="Close full screen">✕</button>
+          <div class="replay-show"><button class="replay-pieces" id="replay-pieces" type="button" aria-pressed="false">Active pieces</button><button class="replay-pieces" id="replay-next-pieces" type="button" aria-pressed="true" hidden>Next pieces</button></div>
+          <p class="replay-method" id="replay-method"></p>
+          <p class="replay-skip" id="replay-skip"></p>
+          <p class="replay-hint" id="replay-hint" role="status" hidden></p>
+          <div class="replay-controls">
+            <button class="replay-round" id="replay-restart" type="button" aria-label="Restart">↻</button>
+            <div class="replay-transport"><button id="replay-prev" type="button" aria-label="Previous step">◀◀</button><button class="replay-round" id="replay-play" type="button" aria-label="Play">▶</button><button id="replay-next" type="button" aria-label="Next step">▶▶</button></div>
+            <button class="replay-speed" id="replay-pause-next" type="button">Next stop</button>
+            <button class="replay-speed" id="replay-speed" type="button" aria-haspopup="true">Real speed</button>
+          </div>
+          <div class="replay-pace" id="replay-pace" role="group" aria-label="Playback speed" hidden></div>
+          <div class="replay-line" id="replay-line">
+            <div class="replay-bubble"><b id="replay-step-label">0/0</b> <span id="replay-clock">00:00.000</span></div>
+            <div class="replay-phases" id="replay-phases"></div><div class="replay-pauses" id="replay-pauses" aria-hidden="true"></div>
+            <i class="replay-knob"></i>
+            <input id="replay-seek" type="range" min="0" max="1000" value="0" aria-label="Seek replay">
+          </div>
+          <div class="replay-panel" data-replay-panel="replay">
+            <button class="report-strip" id="replay-report" type="button" hidden></button>
+            <div class="breakdown">
+              <div class="breakdown-ring"><div class="replay-ring-box"><div class="replay-ring" id="replay-ring"></div><b id="replay-ring-name">CFOP</b></div><ul id="replay-ring-key"></ul></div>
+              <div class="breakdown-parts" id="replay-parts"></div>
+            </div>
+            <article><header><b>Scramble</b><button class="replay-again" id="replay-again" type="button">⟲ Repeat scramble</button><span data-replay-grip="scramble"></span></header><p class="move-tokens" id="replay-scramble-text"></p></article>
+            <article><header><b>All moves</b><span data-replay-grip></span></header><p class="move-tokens" id="replay-moves"></p></article>
+          </div>
+          <div class="replay-panel" id="replay-review-panel" data-replay-panel="review" hidden><div id="replay-review"></div></div>
+          <div class="replay-panel" id="replay-ai-panel" data-replay-panel="ai" hidden><div class="replay-ai" id="replay-ai"></div></div>
+          <div class="replay-modeling" data-replay-panel="modeling" hidden>
+            <div class="replay-flow"><div class="head"><span></span><span>Result</span><span>TPS</span><span>Steps</span></div><div id="replay-flow-rows"></div><p id="replay-flow-note"></p></div>
+            <div class="replay-legend" id="replay-legend"></div>
+            <div class="replay-strip" id="replay-strip"><div class="replay-strip-track" id="replay-strip-track"></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sheet-backdrop" id="cube-sheet" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="Cube device">
+      <div class="sheet-head"><h2>Cube device</h2><span class="live-pill" id="cube-live-badge">WAITING</span><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <p class="sheet-status" id="timer-cube-status">Not connected · manual timing</p>
+      <div class="sheet-actions"><button class="pill-button primary" id="timer-connect" type="button">Connect cube</button><button class="pill-button" id="sync-cube" type="button">Sync state</button><button class="pill-button" id="new-scramble" type="button">New scramble</button></div>
+      <div class="sheet-actions" id="cube-nick-row" hidden><button class="pill-button" id="name-cube" type="button">Nickname this cube</button><span class="cube-address" id="cube-address-now"></span></div>
+      <label class="setting-row sheet-switch android-only"><span class="setting-copy"><b>Connect by itself</b><small>The app finds your last cube as soon as you turn it.</small></span><input type="checkbox" id="auto-connect" checked><span class="setting-switch"></span></label>
+      <div class="orientation-controls">
+        <label>Top face<select id="top-face"><option value="white">White</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="red">Red</option><option value="orange">Orange</option></select></label>
+        <label>Front face<select id="front-face"><option value="green">Green</option><option value="blue">Blue</option><option value="red">Red</option><option value="orange">Orange</option><option value="white">White</option><option value="yellow">Yellow</option></select></label>
+      </div>
+      <p class="orientation-note" id="orientation-note">White on top · Green in front</p>
+      <div class="sheet-actions"><button class="pill-button" id="calibrate-gyro" type="button">Fix cube view</button><button class="pill-button" id="open-quick-solve" type="button">Quick Solve</button></div>
+    </section>
+  </div>
+  <form class="sheet-backdrop" id="profile-sheet" autocomplete="off" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="Edit profile">
+      <div class="sheet-head"><h2>Your profile</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <div class="avatar-colors" id="avatar-colors" role="radiogroup" aria-label="Color of your picture"></div>
+      <label class="sheet-field">Name<input id="edit-name" type="text" maxlength="32" autocapitalize="words" spellcheck="false"></label>
+      <label class="sheet-field">Country<input id="edit-country" type="text" maxlength="40" autocapitalize="words" spellcheck="false" placeholder="You can leave this empty"></label>
+      <div class="sheet-actions"><button class="pill-button primary" type="submit">Save</button></div>
+    </section>
+  </form>
+  <form class="sheet-backdrop" id="cube-name-sheet" autocomplete="off" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="Nickname for your cube">
+      <div class="sheet-head"><h2>Name this cube</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <p class="sheet-status" id="cube-nick-own"></p>
+      <label class="sheet-field">Nickname<input id="cube-nick" type="text" maxlength="24" autocapitalize="words" enterkeyhint="done" spellcheck="false"></label>
+      <div class="sheet-actions"><button class="pill-button primary" type="submit">Save</button></div>
+    </section>
+  </form>
+  <form class="sheet-backdrop" id="address-sheet" autocomplete="off" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="Your cube’s address">
+      <div class="sheet-head"><h2>One thing, only once</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <p class="sheet-text">Browsers hide the address of <b id="address-name">your cube</b>, and without it the app can’t read your turns. Type it in and it is remembered.</p>
+      <ol class="sheet-steps">
+        <li>Open a new tab and type <code>chrome://bluetooth-internals/#devices</code></li>
+        <li>Tap <b>Start Scan</b> and turn a side of your cube.</li>
+        <li>Find the name that starts with GAN. The address stands next to it.</li>
+      </ol>
+      <label class="sheet-field">Address<input id="cube-address" type="text" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="AB:12:34:CD:56:EF"></label>
+      <p class="sheet-warn" id="address-note" role="status"></p>
+      <div class="sheet-actions"><button class="pill-button primary" type="submit">Connect</button></div>
+      <p class="sheet-text">Got the Android app? It shows the address under the cube’s settings, and it never asks for it.</p>
+    </section>
+  </form>
+  <div class="sheet-backdrop" id="no-bluetooth" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="Smart cubes need another browser">
+      <div class="sheet-head"><h2>This browser can’t reach a cube</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <p class="sheet-text">Smart cubes work in Chrome or Edge, on a computer or an Android phone. On an iPhone no browser can do it. You can still use the timer by hand, and look around.</p>
+      <div class="sheet-actions"><a class="pill-button primary" data-android-app target="_blank" rel="noopener">Get the Android app</a></div>
+    </section>
+  </div>
+  <div class="sheet-backdrop" id="rating-sheet" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="Your rating">
+      <div class="sheet-head"><h2>Your rating</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <div id="rating-why"></div>
+    </section>
+  </div>
+  <div class="sheet-backdrop" id="alg-sheet" hidden>
+    <section class="sheet alg-picker" role="dialog" aria-modal="true" aria-label="Choose an algorithm">
+      <div class="alg-picker-head">
+        <div class="segmented" role="group" aria-label="Algorithm set"><button type="button" data-alg-set="F2L">F2L</button><button type="button" data-alg-set="OLL">OLL</button><button type="button" data-alg-set="PLL">PLL</button><button type="button" data-alg-set="PINNED">Pinned</button><button type="button" data-alg-set="CUSTOM">Custom</button></div>
+        <div class="segmented" id="alg-look" role="group" aria-label="Full or 2-look"><button type="button" data-alg-look="full">Full</button><button type="button" data-alg-look="two">2-Look</button></div>
+        <button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button>
+      </div>
+      <div id="algorithm-list"></div>
+      <button class="pill-button primary" id="add-algorithm" type="button">＋ Add custom algorithm</button>
+    </section>
+  </div>
+  <div class="sheet-backdrop" id="name-sheet" hidden>
+    <section class="sheet name-sheet" role="dialog" aria-modal="true" aria-label="Name and hint">
+      <div class="name-picture" id="name-picture" aria-hidden="true"></div>
+      <div class="name-main">
+        <div class="sheet-head"><label class="name-field"><small id="name-number"></small><input id="name-input" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Name"></label><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+        <div class="name-known" id="name-known"></div>
+        <div class="name-hint" id="name-hint"></div>
+        <label class="name-own">Your own hint<textarea id="name-note" rows="2" placeholder="What makes you think of it?"></textarea></label>
+        <div class="sheet-actions"><button class="pill-button" id="name-moves" type="button">Change the moves</button><button class="start-button" id="name-done" type="button">Done</button></div>
+      </div>
+    </section>
+  </div>
+  <div class="sheet-backdrop" id="alg-edit-sheet" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="alg-edit-title">
+      <div class="sheet-head"><h2 id="alg-edit-title">New algorithm</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <form class="alg-edit-form" id="alg-edit-form">
+        <div class="alg-edit-view" id="alg-edit-view"><div><button type="button" data-turn-case="-1" aria-label="Turn the picture left">↺</button><div id="alg-edit-picture"></div><button type="button" data-turn-case="1" aria-label="Turn the picture right">↻</button></div><p id="alg-edit-view-note" role="status"></p></div>
+        <div class="alg-edit-row" id="alg-edit-custom"><label>Name<input id="alg-edit-name" maxlength="40" autocomplete="off"></label><label>Type<select id="alg-edit-group"><option value="PLL">PLL</option><option value="OLL">OLL</option><option value="F2L">F2L</option><option value="OTHER">Other</option></select></label></div>
+        <label>Moves<input id="alg-edit-moves" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="R U R' U'"></label>
+        <div class="alg-record"><button class="pill-button" id="alg-record" type="button">● Record on cube</button><p id="alg-record-note" role="status"></p></div>
+        <div class="alg-record-grip" id="alg-record-grip" hidden><span>You held</span><select id="alg-record-top" aria-label="Color on top"></select><span>on top,</span><select id="alg-record-front" aria-label="Colour in front"></select><span>in front</span></div>
+        <p class="alg-edit-error" id="alg-edit-error" role="alert"></p>
+        <div class="sheet-actions"><button class="pill-button primary" id="alg-edit-save" type="submit">Save</button><button class="pill-button danger" id="alg-edit-delete" type="button">Delete</button></div>
+        <div id="alg-edit-case"><h3>Your choices</h3><div id="alg-edit-options"></div></div>
+      </form>
+    </section>
+  </div>
+  <div class="gyro-calibration-backdrop" id="gyro-calibration" hidden>
+    <section class="gyro-calibration-dialog" role="dialog" aria-modal="true" aria-labelledby="gyro-calibration-title">
+      <h2 id="gyro-calibration-title">Fix cube view</h2>
+      <p>Put your cube flat on a table with <b id="calibration-grip">White top, Green front</b>, facing you, then tap <b>Set straight</b>. Use the arrows only if the picture is still turned the wrong way.</p>
+      <div class="gyro-calibration-stage"><button type="button" class="view-turn up" data-view-turn="x:-90" aria-label="Turn picture up">↑</button><button type="button" class="view-turn left" data-view-turn="y:-90" aria-label="Turn picture left">←</button>
+        <div class="cube-3d calibration-cube" id="calibration-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div><button type="button" class="view-turn right" data-view-turn="y:90" aria-label="Turn picture right">→</button><button type="button" class="view-turn down" data-view-turn="x:90" aria-label="Turn picture down">↓</button>
+      </div>
+      <div class="gyro-calibration-actions"><button class="pill-button primary" id="gyro-calibration-reset" type="button">Set straight</button><button class="pill-button" id="gyro-calibration-done" type="button">Done</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
