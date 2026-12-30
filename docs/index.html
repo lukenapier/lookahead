@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-Bn_7zemm.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BLQLpgdF.css">
+  <script type="module" crossorigin src="./assets/index-C7zbwp8H.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index--7NJPCiF.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -88,7 +88,7 @@
             <p class="tr-text" id="phase-about"></p>
             <div class="tr-foot"><button class="tr-bars" id="phase-bars" data-page="profile" data-profile-open="record" type="button"></button></div>
           </div>
-          <div class="stage-status" id="stage-status"><span id="timer-hint">Connect your smart cube, then sync its state.</span></div>
+          <div class="stage-status" id="stage-status"><span id="timer-hint">Connect your smart cube, then sync its state.</span> <button class="stage-is-solved" id="stage-is-solved" type="button" hidden>It is solved ›</button></div>
 
           <button class="give-up" id="give-up" type="button">Give up</button>
           <div class="floor" aria-hidden="true"></div>
@@ -721,7 +721,7 @@
     <section class="sheet" role="dialog" aria-modal="true" aria-label="Cube device">
       <div class="sheet-head"><h2>Cube device</h2><span class="live-pill" id="cube-live-badge">WAITING</span><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
       <p class="sheet-status" id="timer-cube-status">Not connected · manual timing</p>
-      <div class="sheet-actions"><button class="pill-button primary" id="timer-connect" type="button">Connect cube</button><button class="pill-button" id="sync-cube" type="button">Sync state</button><button class="pill-button" id="new-scramble" type="button">New scramble</button></div>
+      <div class="sheet-actions"><button class="pill-button primary" id="timer-connect" type="button">Connect cube</button><button class="pill-button" id="sync-cube" type="button">Sync state</button><button class="pill-button" id="cube-is-solved" type="button">My cube is solved</button><button class="pill-button" id="new-scramble" type="button">New scramble</button></div>
       <div class="sheet-actions" id="cube-nick-row" hidden><button class="pill-button" id="name-cube" type="button">Nickname this cube</button><span class="cube-address" id="cube-address-now"></span></div>
       <label class="setting-row sheet-switch android-only"><span class="setting-copy"><b>Connect by itself</b><small>The app finds your last cube as soon as you turn it.</small></span><input type="checkbox" id="auto-connect" checked><span class="setting-switch"></span></label>
       <div class="orientation-controls">
