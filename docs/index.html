@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-BR-DBKtA.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BVNACw2C.css">
+  <script type="module" crossorigin src="./assets/index-DSzSK8P2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DSy6SgmU.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -30,7 +30,7 @@
           <span class="device-note"><span id="home-cube-caption">Tap for cube settings</span> · <span id="home-cube-subcaption">GAN smart cube · Bluetooth</span></span>
         </button>
         <button class="home-card card-solve" data-page="timer" type="button"><img class="card-art" src="./assets/art-solve-CvNIAEgy.webp" alt="" draggable="false"><b>Solve!</b><small>Official WCA 3×3×3</small><span class="card-numbers"><span><small>BEST</small><strong id="home-pb">—</strong></span><span><small>AO5</small><strong id="home-ao5">—</strong></span></span></button>
-        <button class="home-card card-training" data-page="practice" type="button"><img class="card-art" src="./assets/art-train-BJ3xruYx.webp" alt="" draggable="false"><b>Train!</b><small>Phases, drills, cases, F2L, cross</small></button>
+        <button class="home-card card-training" data-page="train" type="button"><img class="card-art" src="./assets/art-train-BJ3xruYx.webp" alt="" draggable="false"><b>Train!</b><small>Phases, drills, cases, F2L, cross</small></button>
         <button class="home-card card-learn" data-page="hub" type="button"><img class="card-art" src="./assets/art-learn-UOyNVwiZ.webp" alt="" draggable="false"><b>Learn!</b><small id="home-learn">Step by step</small></button>
         <button class="home-card card-games" data-page="games" type="button"><img class="card-art" src="./assets/art-games-CAPEja06.webp" alt="" draggable="false"><b>Games!</b><small>Rush and Flow</small></button>
         <form class="welcome" id="welcome" autocomplete="off">
@@ -59,14 +59,6 @@
         </header>
 
         <div id="timer-layout">
-          <nav class="training-rail" aria-label="Training sections">
-          <button class="rail-item" data-training="timer" type="button">Phase</button>
-          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
-          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
-          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
-          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
-        </nav>
-
           <aside class="glass bests-panel">
             <h3>PERSONAL BESTS</h3>
             <div class="best-row"><span>Single</span><b id="bests-single">—</b></div>
@@ -81,7 +73,6 @@
             <section class="glass records-panel">
               <h3 id="timer-record-title">RECORDS</h3>
               <div class="record-list" id="timer-record-list"></div>
-              <div class="record-list" id="alg-history"></div>
             </section>
             <section class="glass summary-panel">
               <h3 class="summary-title">SUMMARY</h3>
@@ -91,37 +82,29 @@
             </section>
           </aside>
 
+          <div class="tr-card phase-card">
+            <div class="tr-top"><span class="tr-tag">One phase</span><button class="tr-chip" data-training="phase" type="button"><span>Change part</span><i aria-hidden="true">›</i></button></div>
+            <h2 class="tr-title" id="practice-method-label">Full solve</h2>
+            <p class="tr-text" id="phase-about"></p>
+            <div class="tr-foot"><button class="tr-bars" id="phase-bars" data-page="profile" data-profile-open="record" type="button"></button></div>
+          </div>
           <div class="stage-status" id="stage-status"><span id="timer-hint">Connect your smart cube, then sync its state.</span></div>
-          <div class="alg-name"><b id="alg-title"></b><span id="alg-description"></span></div>
 
           <button class="give-up" id="give-up" type="button">Give up</button>
           <div class="floor" aria-hidden="true"></div>
           <div class="cube-stage timer-cube-wrap">
-            <div class="cube-3d timer-cube" id="timer-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="turn-arrow" hidden></div><div class="turn-arrow" id="drill-arrow" hidden></div></div>
+            <div class="cube-3d timer-cube" id="timer-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="turn-arrow" hidden></div></div>
             <span class="cube-shadow" aria-hidden="true"></span>
             <button class="reset-view" id="reset-view" type="button" aria-label="Reset cube view">⟲ Reset view</button>
-            <p class="course-hold" id="drill-hold" hidden></p>
             <button class="tap-connect" id="timer-connect-overlay" type="button"><span>Tap to connect</span></button>
           </div>
 
           <div class="time-row">
             <span class="state-tag" id="inspection-caption">Ready</span>
-            <button class="time-card" id="timer-hit" type="button" aria-label="Manual start or stop timer"><span class="timer-display" id="timer-display">00:00.000</span><span class="timer-display alg-timer" id="alg-timer">00:00.000</span></button>
-            <div class="course-pace" id="drill-pace" role="group" aria-label="Speed of the picture" hidden></div>
+            <button class="time-card" id="timer-hit" type="button" aria-label="Manual start or stop timer"><span class="timer-display" id="timer-display">00:00.000</span></button>
             <button class="start-button" id="timer-start" type="button">Start</button>
-            <button class="start-button" id="alg-reset" type="button">Reset</button>
           </div>
-          <div class="alg-case-card glass" id="alg-case-card"><div id="alg-case-picture"></div><p id="alg-case-note"></p></div>
-          <div class="alg-metrics">
-            <span>Steps <b id="alg-run-steps">—</b></span><span>TPS <b id="alg-run-tps">—</b></span><span>Best <b id="alg-best">—</b></span><span>Average <b id="alg-average">—</b></span><span>Avg TPS <b id="alg-tps">—</b></span>
-          </div>
-          <p class="start-hint"><span id="timer-mode-hint">Turn any side to start</span><span id="alg-hint">Connect your GAN cube. Turn the first move to start.</span></p>
-
-          <div class="alg-tracker">
-            <div class="alg-tracker-head"><span id="alg-step-label">READY</span><b id="alg-step-count">0 / 0</b></div>
-            <div class="trainer-demo" id="alg-step-list" aria-live="polite"></div><div id="drill-moves"></div>
-            <div class="alg-step-feedback" id="alg-step-feedback"></div>
-          </div>
+          <p class="start-hint"><span id="timer-mode-hint">Turn any side to start</span></p>
 
           <div class="scramble-sheet">
             <span class="orientation-chip" id="orientation-chip">White top · Green front</span>
@@ -131,57 +114,43 @@
               <div class="scramble-feedback" id="scramble-feedback" aria-live="assertive"></div>
             </div>
           </div>
-          <button class="method-bar practice-bar" data-training="phase" type="button"><span>Phase:<b id="practice-method-label">Full solve</b></span><span class="method-change">Change</span></button>
-          <button class="alg-edit-open drill-cube-toggle drill-watch" id="drill-watch" type="button">Watch it</button>
-          <button class="alg-edit-open drill-cube-toggle" id="drill-cube-toggle" type="button" aria-pressed="true">Cube: the case</button>
-          <button class="alg-edit-open" id="alg-edit-open" type="button">✎ Change algorithm</button>
-          <button class="method-bar alg-bar" id="open-alg-picker" type="button"><i class="book-icon" aria-hidden="true"><b>★</b></i><span>Algorithm:<b id="alg-bar-name"></b></span><span class="method-change">Change</span></button>
-
-          <div class="phase-panel glass">
-            <div class="phase-panel-head"><h3>Train one phase</h3><span>The timer stops by itself when the phase is done. Cross color = your bottom color.</span></div>
-            <div class="freehand-choice" id="freehand-choice" role="radiogroup" aria-label="Scramble"><b>Scramble</b><button type="button" role="radio" data-freehand="">Follow the moves</button><button type="button" role="radio" data-freehand="1">Mix it yourself</button><small id="freehand-note"></small></div>
-            <div class="phase-goals">
-          <button class="practice-type-card phase-goal" data-practice-type="phase-cross" data-practice-label="Cross only"><b>Cross</b><small>Stops when your cross is done</small></button>
-          <button class="practice-type-card phase-goal" data-practice-type="phase-f2l" data-practice-label="F2L only"><b>F2L</b><small>Cross is done for you. Stops after 4 pairs</small></button>
-          <button class="practice-type-card phase-goal" data-practice-type="phase-ls" data-practice-label="Last pair only"><b>Last pair</b><small>Stops when F2L is complete</small></button>
-          <button class="practice-type-card phase-goal" data-practice-type="phase-oll" data-practice-label="OLL only"><b>OLL</b><small>Stops when the top is one color</small></button>
-          <button class="practice-type-card phase-goal" data-practice-type="phase-pll" data-practice-label="PLL only"><b>PLL</b><small>Stops when the cube is solved</small></button>
+          <div class="tr-panel phase-panel">
+            <div class="tr-head"><h3>Which part do you want to train?</h3><span>The timer stops by itself. Your bottom color is the cross color.</span></div>
+            <div class="phase-goals three">
+              <button class="practice-type-card phase-goal" data-practice-type="phase-cross" data-practice-label="Cross only"><b>Cross</b><small>Stops when your cross is done</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="phase-f2l" data-practice-label="F2L only"><b>F2L</b><small>Cross is done for you. Stops after 4 pairs</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="phase-ls" data-practice-label="Last pair only"><b>Last pair</b><small>Stops when F2L is complete</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="phase-oll" data-practice-label="OLL only"><b>OLL</b><small>Stops when the top is one color</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="phase-pll" data-practice-label="PLL only"><b>PLL</b><small>Stops when the cube is solved</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="333" data-practice-label="Full solve"><b>Full solve</b><small>Full random-state 3×3 scramble</small></button>
             </div>
-            <div class="phase-panel-head"><h3>Full solves from a scramble method</h3><span>Practice results never count towards WCA records.</span></div>
-            <div class="practice-type-grid" id="practice-type-grid">
-          <button class="practice-type-card selected" data-practice-type="333" data-practice-label="Full solve"><span class="practice-type-code">00</span><b>Full solve</b><small>Full random-state 3×3 scramble</small></button>
-          <button class="practice-type-card" data-practice-type="pll" data-practice-label="PLL"><span class="practice-type-code">01</span><b>PLL</b><small>Permute the last layer</small></button>
-          <button class="practice-type-card" data-practice-type="oll" data-practice-label="OLL"><span class="practice-type-code">02</span><b>OLL</b><small>Orient the last layer</small></button>
-          <button class="practice-type-card" data-practice-type="lsll2" data-practice-label="Last slot + last layer"><span class="practice-type-code">03</span><b>Last slot + last layer</b><small>Finish F2L and the last layer</small></button>
-          <button class="practice-type-card" data-practice-type="ll" data-practice-label="Last layer"><span class="practice-type-code">04</span><b>Last layer</b><small>Random last-layer cases</small></button>
-          <button class="practice-type-card" data-practice-type="zbll" data-practice-label="ZBLL"><span class="practice-type-code">05</span><b>ZBLL</b><small>Zero-move last-layer finish</small></button>
-          <button class="practice-type-card" data-practice-type="coll" data-practice-label="COLL"><span class="practice-type-code">06</span><b>COLL</b><small>Orient and permute last-layer corners</small></button>
-          <button class="practice-type-card" data-practice-type="cll" data-practice-label="CLL"><span class="practice-type-code">07</span><b>CLL</b><small>Corner permutation and orientation</small></button>
-          <button class="practice-type-card" data-practice-type="ell" data-practice-label="ELL"><span class="practice-type-code">08</span><b>ELL</b><small>Permute the last-layer edges</small></button>
-          <button class="practice-type-card" data-practice-type="2gll" data-practice-label="2GLL"><span class="practice-type-code">09</span><b>2GLL</b><small>Two-generator last layer</small></button>
-          <button class="practice-type-card" data-practice-type="zzll" data-practice-label="ZZLL"><span class="practice-type-code">10</span><b>ZZLL</b><small>ZZ last-layer cases</small></button>
-          <button class="practice-type-card" data-practice-type="zbls" data-practice-label="ZBLS"><span class="practice-type-code">11</span><b>ZBLS</b><small>Last slot before ZBLL</small></button>
-          <button class="practice-type-card" data-practice-type="eols" data-practice-label="EOLS"><span class="practice-type-code">12</span><b>EOLS</b><small>Last slot, edges already good</small></button>
-          <button class="practice-type-card" data-practice-type="wvls" data-practice-label="WVLS"><span class="practice-type-code">13</span><b>WVLS</b><small>Winter Variation last slot</small></button>
-          <button class="practice-type-card" data-practice-type="vls" data-practice-label="VLS"><span class="practice-type-code">14</span><b>VLS</b><small>Varied last-slot cases</small></button>
-          <button class="practice-type-card" data-practice-type="f2l" data-practice-label="Cross solved"><span class="practice-type-code">15</span><b>Cross solved</b><small>Practice F2L from a solved cross</small></button>
-          <button class="practice-type-card" data-practice-type="eoline" data-practice-label="EOLine"><span class="practice-type-code">16</span><b>EOLine</b><small>Starts with the line done</small></button>
-          <button class="practice-type-card" data-practice-type="eocross" data-practice-label="EO Cross"><span class="practice-type-code">17</span><b>EO Cross</b><small>Cross done, edges all good</small></button>
-          <button class="practice-type-card" data-practice-type="easyc" data-practice-label="Easy cross" data-practice-length="3"><span class="practice-type-code">18</span><b>Easy cross</b><small>Cross in a short solution</small></button>
-          <button class="practice-type-card" data-practice-type="easyxc" data-practice-label="Easy xcross" data-practice-length="4"><span class="practice-type-code">19</span><b>Easy xcross</b><small>Cross plus first pair</small></button>
-        </div>
+            <div class="freehand-choice" id="freehand-choice" role="radiogroup" aria-label="Scramble"><b>Scramble</b><button type="button" role="radio" data-freehand="">Follow the moves</button><button type="button" role="radio" data-freehand="1">Mix it yourself</button><small id="freehand-note"></small></div>
+            <details class="phase-more"><summary>More ways to start a solve</summary>
+            <div class="phase-goals practice-type-grid" id="practice-type-grid">
+              <button class="practice-type-card phase-goal" data-practice-type="pll" data-practice-label="PLL"><b>PLL</b><small>Permute the last layer</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="oll" data-practice-label="OLL"><b>OLL</b><small>Orient the last layer</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="lsll2" data-practice-label="Last slot + last layer"><b>Last slot + last layer</b><small>Finish F2L and the last layer</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="ll" data-practice-label="Last layer"><b>Last layer</b><small>Random last-layer cases</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="zbll" data-practice-label="ZBLL"><b>ZBLL</b><small>Zero-move last-layer finish</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="coll" data-practice-label="COLL"><b>COLL</b><small>Orient and permute last-layer corners</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="cll" data-practice-label="CLL"><b>CLL</b><small>Corner permutation and orientation</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="ell" data-practice-label="ELL"><b>ELL</b><small>Permute the last-layer edges</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="2gll" data-practice-label="2GLL"><b>2GLL</b><small>Two-generator last layer</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="zzll" data-practice-label="ZZLL"><b>ZZLL</b><small>ZZ last-layer cases</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="zbls" data-practice-label="ZBLS"><b>ZBLS</b><small>Last slot before ZBLL</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="eols" data-practice-label="EOLS"><b>EOLS</b><small>Last slot, edges already good</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="wvls" data-practice-label="WVLS"><b>WVLS</b><small>Winter Variation last slot</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="vls" data-practice-label="VLS"><b>VLS</b><small>Varied last-slot cases</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="f2l" data-practice-label="Cross solved"><b>Cross solved</b><small>Practice F2L from a solved cross</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="eoline" data-practice-label="EOLine"><b>EOLine</b><small>Starts with the line done</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="eocross" data-practice-label="EO Cross"><b>EO Cross</b><small>Cross done, edges all good</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="easyc" data-practice-label="Easy cross" data-practice-length="3"><b>Easy cross</b><small>Cross in a short solution</small></button>
+              <button class="practice-type-card phase-goal" data-practice-type="easyxc" data-practice-label="Easy xcross" data-practice-length="4"><b>Easy xcross</b><small>Cross plus first pair</small></button>
+            </div></details>
           </div>
         </div>
 
         <section class="timer-result-screen" id="timer-result-screen" hidden>
-          <nav class="training-rail result-rail" aria-label="Training sections">
-          <button class="rail-item" data-training="timer" type="button">Phase</button>
-          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
-          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
-          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
-          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
-        </nav>
-
           <aside class="glass result-records">
             <h3 id="result-record-title">RECORDS</h3>
             <div class="record-table-head"><span></span><span>Time</span><span>Steps</span><span>TPS</span></div>
@@ -209,7 +178,6 @@
               <div><small>Fluency</small><b id="result-fluency">—</b></div>
             </div>
             <p class="result-focus" id="result-focus" hidden></p>
-            <button class="pill-button step-button" id="result-step-button" type="button">Step</button>
             <p class="result-save"><span id="result-save-status">Saved locally</span> · <span id="result-mode">WCA RESULT</span> · <span id="result-title">Solve complete</span></p>
             <p class="result-metric-note" id="result-metric-note">Move metrics appear when move data was captured for this solve.</p>
           </div>
@@ -220,7 +188,6 @@
             <div id="result-phase-list"></div>
             <button class="result-review" id="result-review" type="button" hidden></button>
             <p class="result-phase-note" id="result-phase-note">Phase analysis appears when reliable milestone data is available.</p>
-            <button class="pill-button close-analysis" id="result-step-close" type="button">Close</button>
           </aside>
 
           <div class="result-actions">
@@ -231,7 +198,17 @@
           <button class="solve-help-open" id="result-solve-help" data-page="solver" type="button" hidden>Show me how to solve it ›</button>
           <p class="result-hint" id="result-next-hint">Turn any side to start</p>
           <div class="result-foot"><button id="result-again-button" type="button">Repeat scramble</button><details class="result-scramble"><summary>View Scramble Algorithm</summary><p id="result-scramble-text">—</p></details></div>
-          <button class="method-bar practice-bar" data-training="phase" type="button"><span>Phase:<b id="result-method-label">Full solve</b></span><span class="method-change">Change</span></button>
+          <div class="tr-card phase-result">
+            <div class="tr-top"><span class="tr-tag" id="phase-result-tag">Done!</span><button class="tr-chip" data-training="phase" type="button"><span>Change part</span><i aria-hidden="true">›</i></button></div>
+            <h2 class="tr-title" id="phase-result-title"></h2>
+            <p class="tr-text" id="phase-result-hint"></p>
+            <div class="tr-clock" id="phase-result-clock"><b>0</b><i></i></div>
+            <div class="tr-tiles" id="phase-result-tiles"></div>
+            <div class="tr-tiles" id="phase-result-parts"></div>
+            <p class="tr-advice" id="phase-result-focus"></p>
+            <p class="tr-advice bad" id="phase-unsaved" hidden>This solve is not saved yet.</p>
+            <div class="tr-foot"><button class="tr-bars" id="phase-result-bars" data-page="profile" data-profile-open="record" type="button"></button><div class="tr-actions"><button class="pill-button" id="phase-result-help" data-page="solver" type="button" hidden>Help me solve it</button><button class="pill-button" id="phase-result-again" type="button">Same again</button><button class="pill-button" id="phase-result-replay" type="button">Replay</button></div><button class="start-button" id="phase-result-next" type="button">Next</button></div>
+          </div>
         </section>
       </section>
 
@@ -424,86 +401,100 @@
         <div class="glass plan-goal"><div id="plan-coach"></div><div id="checkup"></div><div id="plan-goal"></div></div>
       </section>
 
-      <section class="page stage" id="page-trainer" data-tab="algorithm" data-mode="practice" data-view="ready" data-trainer="cases" data-phase="ready">
+      <section class="page" id="page-train">
+        <header class="stage-header"><button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Train!</span></button><div class="hub-tools"><button class="book-button" id="train-book" type="button"></button></div></header>
+        <div class="train-hub" id="train-cards"></div>
+      </section>
+
+      <section class="page train-page" id="page-drill" data-phase="ready">
         <header class="stage-header">
-          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Training</span></button>
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span id="drill-name">Alg Drills</span></button>
+          <div class="header-actions">
+            <button class="corner-button" id="drill-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="drill-connection-label">Cube not connected</span><em class="status-dot" id="drill-connection-dot"></em></button>
+            <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
+          </div>
+        </header>
+        <div class="cube-stage tr-cube">
+          <div class="cube-3d" id="drill-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="drill-arrow" hidden></div></div>
+          <span class="cube-shadow" aria-hidden="true"></span>
+          <button class="reset-view" id="drill-reset" type="button" aria-label="Reset cube view">⟲ Reset view</button>
+          <p class="course-hold" id="drill-hold" hidden></p>
+          <button class="tr-toggle" id="drill-cube-toggle" type="button">Cube: the case</button>
+        </div>
+        <div class="tr-card">
+          <div class="tr-top"><span class="tr-tag" id="drill-tag">Ready</span><button class="tr-chip" id="open-alg-picker" type="button"><span id="alg-bar-name"></span><i aria-hidden="true">›</i></button><span class="tr-about" id="alg-description"></span><span class="tr-count" id="drill-sub"></span></div>
+          <div class="course-pieces tr-pieces" id="drill-pieces" aria-hidden="true" hidden></div>
+          <div class="tr-picture" id="alg-case-card"><div id="alg-case-picture"></div><p id="alg-case-note"></p></div>
+          <h2 class="tr-title" id="alg-title"></h2>
+          <p class="tr-text" id="alg-hint" role="status"></p>
+          <div class="tr-clock" id="alg-timer"><b>0</b><i>.000</i></div>
+          <div class="course-pace" id="drill-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          <div class="tr-moves"><div class="trainer-demo" id="alg-step-list" aria-live="polite"></div><div id="drill-moves"></div></div>
+          <p class="tr-advice" id="alg-step-feedback"></p>
+          <div class="tr-tiles" id="alg-metrics"></div>
+          <div class="tr-foot"><div class="tr-bars" id="alg-history"></div><div class="tr-actions"><button class="pill-button" id="drill-watch" type="button">Watch it</button><button class="pill-button" id="alg-edit-open" type="button">✎ Change moves</button></div><button class="start-button" id="alg-reset" type="button">Restart</button></div>
+        </div>
+        <div class="tr-panel" id="drill-panel"></div>
+      </section>
+
+      <section class="page train-page" id="page-trainer" data-phase="ready" data-trainer="cases">
+        <header class="stage-header">
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span id="trainer-name">Case Trainer</span></button>
           <div class="header-actions">
             <button class="corner-button" id="trainer-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="trainer-connection-label">Cube not connected</span><em class="status-dot" id="trainer-connection-dot"></em></button>
             <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
           </div>
         </header>
-        <nav class="training-rail" aria-label="Training sections">
-          <button class="rail-item" data-training="timer" type="button">Phase</button>
-          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
-          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
-          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
-          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
-        </nav>
-        <aside class="records-column">
-          <section class="glass records-panel"><h3>Training Today</h3><div class="record-list" id="trainer-records"></div></section>
-          <section class="glass summary-panel"><div class="summary-row"><span>AVG</span><b id="trainer-average">—</b></div><button class="panel-link" id="trainer-stats" type="button">My stats</button></section>
-        </aside>
-        <div class="alg-name"><b id="trainer-title">PLL</b><span id="trainer-sub"></span></div>
-        <p class="start-hint" id="trainer-message" role="status"></p>
-        <div class="floor" aria-hidden="true"></div>
-        <div class="cube-stage timer-cube-wrap">
-          <div class="cube-3d timer-cube" id="trainer-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="trainer-arrow" hidden></div></div>
+        <div class="cube-stage tr-cube">
+          <div class="cube-3d" id="trainer-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="trainer-arrow" hidden></div></div>
           <span class="cube-shadow" aria-hidden="true"></span>
           <button class="reset-view" id="trainer-reset" type="button" aria-label="Reset cube view">⟲ Reset view</button>
           <p class="course-hold" id="trainer-hold" hidden></p>
         </div>
-        <div class="course-pieces trainer-pieces" id="trainer-pieces" aria-hidden="true" hidden></div>
-        <div class="time-row">
-          <span class="state-tag" id="trainer-tag">Ready</span>
-          <div class="time-card"><span class="timer-display" id="trainer-clock">00:00.000</span></div><div class="course-pace" id="trainer-pace" role="group" aria-label="Speed of the picture" hidden></div>
-          <button class="start-button" id="trainer-go" type="button">Start</button>
+        <div class="tr-card">
+          <div class="tr-top"><span class="tr-tag" id="trainer-tag">Ready</span><button class="tr-chip" id="trainer-change" type="button"><span id="trainer-bar"></span><i aria-hidden="true">›</i></button><span class="tr-about" id="trainer-about"></span><span class="tr-count" id="trainer-sub"></span></div>
+          <div class="course-pieces tr-pieces" id="trainer-pieces" aria-hidden="true" hidden></div>
+          <div class="tr-picture" id="trainer-card" hidden></div>
+          <h2 class="tr-title" id="trainer-title"></h2>
+          <p class="tr-text" id="trainer-message" role="status"></p>
+          <div class="tr-clock" id="trainer-clock"><b>0</b><i>.000</i></div>
+          <div class="course-pace" id="trainer-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          <div class="tr-tiles" id="trainer-metrics"></div>
+          <div class="tr-moves"><div id="trainer-moves"></div></div>
+          <p class="tr-advice" id="trainer-feedback" aria-live="polite"></p>
+          <div class="tr-foot"><button class="tr-bars" id="trainer-stats" type="button"></button><div class="tr-actions" id="trainer-actions"></div><button class="start-button" id="trainer-go" type="button">Start</button></div>
         </div>
-        <div class="alg-case-card glass" id="trainer-card" hidden></div>
-        <div class="alg-metrics" id="trainer-metrics"></div>
-        <div class="alg-tracker"><div class="alg-step-list" id="trainer-moves"></div><div class="alg-step-feedback" id="trainer-feedback" aria-live="polite"></div></div>
-        <button class="method-bar alg-bar" id="trainer-change" type="button"><span id="trainer-bar"></span><span id="trainer-about"></span><span class="method-change">Change</span></button>
-        <div class="phase-panel glass" id="trainer-panel"></div>
+        <div class="tr-panel" id="trainer-panel"></div>
       </section>
 
-      <section class="page stage" id="page-f2l" data-tab="algorithm" data-mode="practice" data-view="ready" data-trainer="f2l" data-phase="ready">
+      <section class="page train-page" id="page-f2l" data-phase="ready">
         <header class="stage-header">
-          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Training</span></button>
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span id="f2l-name">F2L Trainer</span></button>
           <div class="header-actions">
             <button class="corner-button" id="f2l-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="f2l-connection-label">Cube not connected</span><em class="status-dot" id="f2l-connection-dot"></em></button>
             <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
           </div>
         </header>
-        <nav class="training-rail" aria-label="Training sections">
-          <button class="rail-item" data-training="timer" type="button">Phase</button>
-          <button class="rail-item" data-training="algorithm" type="button">Alg Drills</button>
-          <button class="rail-item" data-training="cases" type="button">Case Trainer</button>
-          <button class="rail-item" data-training="f2l" type="button">F2L Trainer</button>
-          <button class="rail-item" data-training="cross" type="button">Cross Trainer</button>
-        </nav>
-        <aside class="records-column">
-          <section class="glass records-panel"><h3>Training Today</h3><div class="record-list" id="f2l-records"></div></section>
-          <section class="glass summary-panel"><div class="summary-row"><span>AVG</span><b id="f2l-average">—</b></div><button class="panel-link" id="f2l-stats" type="button">My stats</button></section>
-        </aside>
-        <div class="alg-name"><b id="f2l-title">One pair</b><span id="f2l-sub"></span></div>
-        <p class="start-hint" id="f2l-message" role="status"></p>
-        <div class="floor" aria-hidden="true"></div>
-        <div class="cube-stage timer-cube-wrap">
-          <div class="cube-3d timer-cube" id="f2l-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="f2l-arrow" hidden></div></div>
+        <div class="cube-stage tr-cube">
+          <div class="cube-3d" id="f2l-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="f2l-arrow" hidden></div></div>
           <span class="cube-shadow" aria-hidden="true"></span>
           <button class="reset-view" id="f2l-reset" type="button" aria-label="Reset cube view">⟲ Reset view</button>
           <p class="course-hold" id="f2l-hold" hidden></p>
         </div>
-        <div class="course-pieces trainer-pieces" id="f2l-pieces" aria-hidden="true" hidden></div>
-        <div class="time-row">
-          <span class="state-tag" id="f2l-tag">Ready</span>
-          <div class="time-card"><span class="timer-display" id="f2l-clock">00:00.000</span></div><div class="course-pace" id="f2l-pace" role="group" aria-label="Speed of the picture" hidden></div>
-          <button class="start-button" id="f2l-go" type="button">Start</button>
+        <div class="tr-card">
+          <div class="tr-top"><span class="tr-tag" id="f2l-tag">Ready</span><button class="tr-chip" id="f2l-change" type="button"><span id="f2l-bar"></span><i aria-hidden="true">›</i></button><span class="tr-about" id="f2l-about"></span><span class="tr-count" id="f2l-sub"></span></div>
+          <div class="course-pieces tr-pieces" id="f2l-pieces" aria-hidden="true" hidden></div>
+          <div class="tr-picture net" id="f2l-card" hidden></div>
+          <h2 class="tr-title" id="f2l-title"></h2>
+          <p class="tr-text" id="f2l-message" role="status"></p>
+          <div class="tr-clock" id="f2l-clock"><b>0</b><i>.000</i></div>
+          <div class="course-pace" id="f2l-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          <div class="tr-tiles" id="f2l-metrics"></div>
+          <div class="tr-moves"><div id="f2l-moves"></div></div>
+          <p class="tr-advice" id="f2l-feedback" aria-live="polite"></p>
+          <div class="tr-foot"><button class="tr-bars" id="f2l-stats" type="button"></button><div class="tr-actions" id="f2l-actions"></div><button class="start-button" id="f2l-go" type="button">Start</button></div>
         </div>
-        <div class="alg-case-card glass" id="f2l-card" hidden></div>
-        <div class="alg-metrics" id="f2l-metrics"></div>
-        <div class="alg-tracker"><div class="alg-step-list" id="f2l-moves"></div><div class="alg-step-feedback" id="f2l-feedback" aria-live="polite"></div></div>
-        <button class="method-bar alg-bar" id="f2l-change" type="button"><span id="f2l-options"></span><span id="f2l-about"></span><span class="method-change">Change</span></button>
-        <div class="phase-panel glass" id="f2l-panel"></div>
+        <div class="tr-panel" id="f2l-panel"></div>
       </section>
 
       <section class="page" id="page-hub">
@@ -520,7 +511,7 @@
             <button class="corner-button" data-page="settings" type="button"><i aria-hidden="true">⚙</i>Settings</button>
           </div>
         </header>
-        <nav class="training-rail learn-rail" aria-label="Algorithm Memorizer">
+        <nav class="learn-rail" aria-label="Algorithm Memorizer">
           <button class="rail-item active" data-learn="home" type="button">Memorize</button>
           <button class="rail-item" data-learn="cases" type="button">All algorithms</button>
           <button class="rail-item" data-learn="mixups" type="button">Look-alikes</button>
@@ -596,32 +587,33 @@
         </div>
       </section>
 
-      <section class="page stage" id="page-retry" data-tab="algorithm" data-mode="practice" data-view="ready" data-phase="look">
+      <section class="page train-page" id="page-retry" data-phase="ready">
         <header class="stage-header">
-          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span>Try it again</span></button>
+          <button class="back-button" data-back type="button"><span class="back-dot" aria-hidden="true">⤺</span><span id="retry-name">Try it again</span></button>
           <div class="header-actions">
             <button class="corner-button" id="retry-device" type="button"><i class="bluetooth" aria-hidden="true">ᛒ</i><span id="retry-connection-label">Cube not connected</span><em class="status-dot" id="retry-connection-dot"></em></button>
           </div>
         </header>
-        <aside class="records-column"><section class="glass records-panel"><h3>Times</h3><div class="record-list" id="retry-records"></div></section></aside>
-        <div class="alg-name"><b id="retry-title"></b><span id="retry-sub"></span></div>
-        <p class="start-hint" id="retry-message" role="status"></p>
-        <div class="floor" aria-hidden="true"></div>
-        <div class="cube-stage timer-cube-wrap">
-          <div class="cube-3d timer-cube" id="retry-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="retry-arrow" hidden></div></div>
+        <div class="cube-stage tr-cube">
+          <div class="cube-3d" id="retry-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div><div class="turn-arrow" id="retry-arrow" hidden></div></div>
           <span class="cube-shadow" aria-hidden="true"></span>
           <button class="reset-view" id="retry-reset" type="button" aria-label="Reset cube view">⟲ Reset view</button>
           <p class="course-hold" id="retry-hold" hidden></p>
         </div>
-        <div class="course-pieces trainer-pieces" id="retry-pieces" aria-hidden="true" hidden></div>
-        <div class="time-row">
-          <span class="state-tag" id="retry-tag">Ready</span>
-          <div class="time-card"><span class="timer-display" id="retry-clock">00:00.000</span></div><div class="course-pace" id="retry-pace" role="group" aria-label="Speed of the picture" hidden></div>
-          <button class="start-button" id="retry-go" type="button">Start over</button>
+        <div class="tr-card">
+          <div class="tr-top"><span class="tr-tag" id="retry-tag">Ready</span><span class="tr-about" id="retry-about"></span><span class="tr-count" id="retry-sub"></span></div>
+          <div class="course-pieces tr-pieces" id="retry-pieces" aria-hidden="true" hidden></div>
+          <div class="tr-picture" id="retry-card" hidden></div>
+          <h2 class="tr-title" id="retry-title"></h2>
+          <p class="tr-text" id="retry-message" role="status"></p>
+          <div class="tr-clock" id="retry-clock"><b>0</b><i>.000</i></div>
+          <div class="course-pace" id="retry-pace" role="group" aria-label="Speed of the picture" hidden></div>
+          <div class="tr-tiles" id="retry-metrics"></div>
+          <div class="tr-moves"><div id="retry-moves"></div></div>
+          <p class="tr-advice" id="retry-feedback" aria-live="polite"></p>
+          <div class="tr-foot"><div class="tr-bars" id="retry-stats"></div><div class="tr-actions"><button class="pill-button" id="retry-watch" type="button">▶ Show me a short way</button></div><button class="start-button" id="retry-go" type="button">Start over</button></div>
         </div>
-        <button class="pill-button retry-watch" id="retry-watch" type="button">▶ Show me a short way</button>
-        <div class="alg-metrics" id="retry-metrics"></div>
-        <div class="alg-tracker"><div class="alg-step-list" id="retry-moves"></div><div class="alg-step-feedback" id="retry-feedback" aria-live="polite"></div></div>
+        <div class="tr-panel" id="retry-panel"></div>
       </section>
 
       <section class="page" id="page-games">
