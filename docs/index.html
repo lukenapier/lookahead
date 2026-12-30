@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-DSzSK8P2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DSy6SgmU.css">
+  <script type="module" crossorigin src="./assets/index-Bn_7zemm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BLQLpgdF.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -432,7 +432,7 @@
           <div class="tr-moves"><div class="trainer-demo" id="alg-step-list" aria-live="polite"></div><div id="drill-moves"></div></div>
           <p class="tr-advice" id="alg-step-feedback"></p>
           <div class="tr-tiles" id="alg-metrics"></div>
-          <div class="tr-foot"><div class="tr-bars" id="alg-history"></div><div class="tr-actions"><button class="pill-button" id="drill-watch" type="button">Watch it</button><button class="pill-button" id="alg-edit-open" type="button">✎ Change moves</button></div><button class="start-button" id="alg-reset" type="button">Restart</button></div>
+          <div class="tr-foot"><div class="tr-bars" id="alg-history"></div><div class="tr-actions"><button class="pill-button" id="drill-watch" type="button">Watch it</button></div><button class="start-button" id="alg-reset" type="button">Restart</button></div>
         </div>
         <div class="tr-panel" id="drill-panel"></div>
       </section>
@@ -783,32 +783,31 @@
       <div id="algorithm-list"></div>
     </section>
   </div>
-  <div class="sheet-backdrop" id="name-sheet" hidden>
-    <section class="sheet name-sheet" role="dialog" aria-modal="true" aria-label="Name and hint">
-      <div class="name-picture" id="name-picture" aria-hidden="true"></div>
-      <div class="name-main">
-        <div class="sheet-head"><label class="name-field"><small id="name-number"></small><input id="name-input" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Name"></label><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+  <div class="sheet-backdrop" id="alg-edit-sheet" hidden>
+    <form class="sheet alg-edit-form" id="alg-edit-form" role="dialog" aria-modal="true" aria-labelledby="alg-edit-title" autocomplete="off" novalidate>
+      <div class="sheet-head"><h2 id="alg-edit-title">New algorithm</h2><button class="start-button" id="alg-edit-done" type="submit">Done</button><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <div class="alg-edit-words" id="alg-edit-words">
+        <label class="name-field">Name<input id="name-input" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
         <div class="name-known" id="name-known"></div>
         <div class="name-hint" id="name-hint"></div>
         <label class="name-own">Your own hint<textarea id="name-note" rows="2" placeholder="What makes you think of it?"></textarea></label>
-        <div class="sheet-actions"><button class="pill-button" id="name-moves" type="button">Change the moves</button><button class="start-button" id="name-done" type="button">Done</button></div>
       </div>
-    </section>
-  </div>
-  <div class="sheet-backdrop" id="alg-edit-sheet" hidden>
-    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="alg-edit-title">
-      <div class="sheet-head"><h2 id="alg-edit-title">New algorithm</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
-      <form class="alg-edit-form" id="alg-edit-form">
-        <div class="alg-edit-view" id="alg-edit-view"><div><button type="button" data-turn-case="-1" aria-label="Turn the picture left">↺</button><div id="alg-edit-picture"></div><button type="button" data-turn-case="1" aria-label="Turn the picture right">↻</button></div><p id="alg-edit-view-note" role="status"></p></div>
+      <div class="alg-edit-turns">
         <div class="alg-edit-row" id="alg-edit-custom"><label>Name<input id="alg-edit-name" maxlength="40" autocomplete="off"></label><label>Type<select id="alg-edit-group"><option value="PLL">PLL</option><option value="OLL">OLL</option><option value="F2L">F2L</option><option value="OTHER">Other</option></select></label></div>
-        <label>Moves<input id="alg-edit-moves" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="R U R' U'"></label>
-        <div class="alg-record"><button class="pill-button" id="alg-record" type="button">● Record on cube</button><p id="alg-record-note" role="status"></p></div>
-        <div class="alg-record-grip" id="alg-record-grip" hidden><span>You held</span><select id="alg-record-top" aria-label="Color on top"></select><span>on top,</span><select id="alg-record-front" aria-label="Colour in front"></select><span>in front</span></div>
-        <p class="alg-edit-error" id="alg-edit-error" role="alert"></p>
-        <div class="sheet-actions"><button class="pill-button primary" id="alg-edit-save" type="submit">Save</button><button class="pill-button danger" id="alg-edit-delete" type="button">Delete</button></div>
-        <div id="alg-edit-case"><h3>Your choices</h3><div id="alg-edit-options"></div></div>
-      </form>
-    </section>
+        <div id="alg-edit-case"><h3>Moves</h3><div id="alg-edit-options"></div></div>
+        <div class="alg-edit-new">
+          <div class="alg-edit-view" id="alg-edit-view"><div id="alg-edit-picture"></div><button type="button" data-turn-case="-1" aria-label="Turn the picture left">↺</button><button type="button" data-turn-case="1" aria-label="Turn the picture right">↻</button></div>
+          <div class="alg-edit-type">
+            <label><span id="alg-edit-ask">Do you do it another way?</span><input id="alg-edit-moves" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="R U R' U'"></label>
+            <p class="alg-edit-note" id="alg-edit-view-note" role="status"></p>
+            <div class="alg-record"><button class="pill-button" id="alg-record" type="button">● Record on cube</button><button class="pill-button primary" id="alg-edit-save" type="button">Use these moves</button><button class="pill-button danger" id="alg-edit-delete" type="button">Delete</button></div>
+            <p class="alg-edit-note" id="alg-record-note" role="status"></p>
+            <div class="alg-record-grip" id="alg-record-grip" hidden><span>You held</span><select id="alg-record-top" aria-label="Color on top"></select><span>on top,</span><select id="alg-record-front" aria-label="Colour in front"></select><span>in front</span></div>
+            <p class="alg-edit-error" id="alg-edit-error" role="alert"></p>
+          </div>
+        </div>
+      </div>
+    </form>
   </div>
   <div class="gyro-calibration-backdrop" id="gyro-calibration" hidden>
     <section class="gyro-calibration-dialog" role="dialog" aria-modal="true" aria-labelledby="gyro-calibration-title">
