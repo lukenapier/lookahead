@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-DGmXS4L0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-3JYSk-el.css">
+  <script type="module" crossorigin src="./assets/index-D3n8cfNS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cvuh_zgw.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -675,6 +675,7 @@
           <span class="replay-cube-name" id="replay-cube-name"></span>
           <div class="replay-cube-stage"><div class="cube-shadow"></div><div class="cube-3d replay-cube" id="replay-cube"><div class="cube-face face-front"></div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div></div>
           <button class="replay-look-reset" id="replay-look-reset" type="button" hidden>⟲ Normal view</button>
+          <button class="replay-share" id="replay-share" type="button" aria-label="Share this solve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11H5v9h14v-9h-1"/></svg></button>
           <button class="replay-enlarge" id="replay-enlarge" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
           <button class="replay-camera" id="replay-camera" type="button" aria-label="Film the cube" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM15 11l6-3.5v9L15 13"/></svg></button><div class="replay-cinema" id="replay-cinema" role="group" aria-label="What stays on screen" hidden></div>
           <div class="replay-moves" id="film-moves" aria-hidden="true"></div><div class="replay-calls" id="film-calls" aria-hidden="true"></div><div class="replay-big-top"><b id="replay-big-clock">00:00.000</b><span id="replay-big-pace"></span></div>
@@ -691,9 +692,9 @@
           </div>
           <div class="replay-pace dials" id="replay-pace" role="group" aria-label="Speed and what if" hidden></div>
           <div class="replay-line" id="replay-line">
-            <div class="replay-bubble"><b id="replay-step-label">0/0</b> <span id="replay-clock">00:00.000</span></div>
+            <div class="replay-bubble"><b id="replay-step-label">0/0</b> <span id="replay-clock">00:00.000</span><em id="replay-gap" hidden></em></div>
             <div class="replay-phases" id="replay-phases"></div><div class="replay-pauses" id="replay-pauses" aria-hidden="true"></div>
-            <i class="replay-knob"></i>
+            <i class="replay-ghost" id="replay-ghost" hidden></i><i class="replay-knob"></i>
             <input id="replay-seek" type="range" min="0" max="1000" value="0" aria-label="Seek replay">
           </div>
           <div class="replay-panel" data-replay-panel="replay">
@@ -771,6 +772,10 @@
       <div class="sheet-actions"><a class="pill-button primary" data-android-app target="_blank" rel="noopener">Get the Android app</a></div>
     </section>
   </div>
+  <div class="sheet-backdrop" id="share-sheet" hidden>
+    <section class="sheet share-window" role="dialog" aria-modal="true" aria-label="Share this solve"><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button><div id="share-box"></div></section>
+  </div>
+
   <div class="sheet-backdrop" id="rating-sheet" hidden>
     <section class="sheet" role="dialog" aria-modal="true" aria-label="Your rating">
       <div class="sheet-head"><h2>Your rating</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
