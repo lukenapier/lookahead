@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-Bv6QsB5-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-dZVb5jX_.css">
+  <script type="module" crossorigin src="./assets/index-B0jpTqpT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-KT8oY1xx.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -295,6 +295,7 @@
           <button type="button" role="tab" data-settings-tab="cube" aria-selected="true"><i aria-hidden="true">◫</i>Cube</button>
           <button type="button" role="tab" data-settings-tab="solving" aria-selected="false"><i aria-hidden="true">♪</i>Sound</button>
           <button type="button" role="tab" data-settings-tab="motion" aria-selected="false"><i aria-hidden="true">≈</i>Motion</button>
+          <button type="button" role="tab" data-settings-tab="shown" aria-selected="false"><i aria-hidden="true">◉</i>What you see</button>
           <button type="button" role="tab" data-settings-tab="ai" aria-selected="false"><i aria-hidden="true">★</i>AI Analysis</button>
           <button type="button" role="tab" data-settings-tab="data" aria-selected="false"><i aria-hidden="true">⇩</i>Backup</button>
           <button type="button" role="tab" data-settings-tab="about" aria-selected="false"><i aria-hidden="true">↻</i>Updates<em id="settings-update-dot" hidden></em></button>
@@ -329,6 +330,12 @@
             <div class="choice-row" id="backdrop-choice" role="radiogroup" aria-label="Background"><button type="button" role="radio" data-backdrop="moving"><b>Moving</b><small>Slow clouds, stars and light</small></button><button type="button" role="radio" data-backdrop="still"><b>Still</b><small>Only the picture</small></button><button type="button" role="radio" data-backdrop="plain"><b>Plain</b><small>Just a color. Uses the least battery</small></button></div>
             <div class="setting-row" id="screen-setting" hidden><span class="setting-copy"><b>Screen</b><small>Follow phone turns the app when your phone turns by itself.</small></span><span class="screen-ways" role="radiogroup" aria-label="Screen"><button type="button" role="radio" data-screen="landscape">Sideways</button><button type="button" role="radio" data-screen="portrait">Upright</button><button type="button" role="radio" data-screen="follow">Follow phone</button></span></div>
             <div class="settings-actions"><button class="pill-button" data-page="skins" type="button">Skins, effects and environments</button></div>
+          </article>
+          <article class="panel settings-panel" data-settings-panel="shown" hidden>
+            <h2>What you see</h2>
+            <p class="settings-intro">Too much on the screen? Switch off what you don’t need. The app keeps counting, so nothing is lost and you can bring it back any time.</p>
+            <div class="choice-row" id="shown-presets" role="radiogroup" aria-label="How much to show"></div>
+            <div id="shown-rows"></div>
           </article>
           <article class="panel settings-panel" data-settings-panel="ai" hidden>
             <div class="coach-hello"><span data-coach-face="52"></span><div><h2><span data-coach>The coach</span>, your AI coach</h2><p class="settings-intro">Looks at your solves and tells you what to practice. Everything else in the app works without AI.</p></div></div>
