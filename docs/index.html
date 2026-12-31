@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-B0jpTqpT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-KT8oY1xx.css">
+  <script type="module" crossorigin src="./assets/index-DUTMKSqv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-9qGzZAhA.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -125,6 +125,7 @@
               <button class="practice-type-card phase-goal" data-practice-type="333" data-practice-label="Full solve"><b>Full solve</b><small>Full random-state 3×3 scramble</small></button>
             </div>
             <div class="freehand-choice" id="freehand-choice" role="radiogroup" aria-label="Scramble"><b>Scramble</b><button type="button" role="radio" data-freehand="">Follow the moves</button><button type="button" role="radio" data-freehand="1">Mix it yourself</button><small id="freehand-note"></small></div>
+            <div class="freehand-choice" id="inspection-choice" role="radiogroup" aria-label="Inspection"><b>Inspection</b><button type="button" role="radio" data-inspection="8">8 s</button><button type="button" role="radio" data-inspection="15">15 s</button><button type="button" role="radio" data-inspection="30">30 s</button><button type="button" role="radio" data-inspection="">No limit</button><label class="own-seconds"><input type="number" id="inspection-own" inputmode="numeric" min="1" max="3600" placeholder="Other" aria-label="Your own number of seconds"> s</label></div>
             <details class="phase-more"><summary>More ways to start a solve</summary>
             <div class="phase-goals practice-type-grid" id="practice-type-grid">
               <button class="practice-type-card phase-goal" data-practice-type="pll" data-practice-label="PLL"><b>PLL</b><small>Permute the last layer</small></button>
@@ -358,6 +359,11 @@
             <p class="settings-intro">You can also save a file yourself and keep it anywhere you like. Restoring adds to what is here and never removes anything.</p>
             <div class="settings-actions"><button class="pill-button primary" id="backup-save" type="button">Save backup</button><button class="pill-button" id="backup-restore" type="button">Restore backup</button><input type="file" id="backup-file" accept=".json,.gz,application/json,application/gzip,application/x-gzip,text/plain,application/octet-stream" hidden></div>
             <p class="settings-intro" id="backup-note"></p>
+            <h2>Times from and for other apps</h2>
+            <p class="settings-intro">Bring your 3×3×3 times from csTimer or Twisty Timer, or any table with a time and a date. Only the times come along, not the turns.</p>
+            <div class="settings-actions"><button class="pill-button primary" id="times-import" type="button">Import times</button><button class="pill-button" id="times-remove" type="button" hidden>Remove imported times</button><input type="file" id="times-file" accept=".txt,.csv,.json,text/plain,text/csv,text/comma-separated-values,application/json,application/octet-stream" hidden></div>
+            <p class="settings-intro">Take your times with you. The table opens in Excel or Google Sheets. The csTimer file has your WCA solves.</p>
+            <div class="settings-actions"><button class="pill-button" id="times-table" type="button">Export as a table</button><button class="pill-button" id="times-cstimer" type="button">Export for csTimer</button></div>
             <details class="course-reset" id="course-reset"><summary>Start all courses over</summary>
               <p class="settings-intro">The “Solve the cube” course and all four CFOP courses go back to the first lesson, as if nobody had used them. <b id="course-reset-now"></b> Solves, times, records and the algorithms you memorized stay. Your course progress isn’t deleted, only set aside.</p>
               <div class="settings-actions"><input type="text" id="course-reset-word" aria-label="Type RESET to unlock the button" placeholder="Type RESET" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="pill-button" id="course-reset-go" type="button" disabled>Start over</button></div>
