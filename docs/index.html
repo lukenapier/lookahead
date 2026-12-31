@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-DUTMKSqv.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-9qGzZAhA.css">
+  <script type="module" crossorigin src="./assets/index-Dh5Ukifw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DSALouBU.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -375,6 +375,11 @@
             <h2>Updates</h2>
             <p class="settings-intro" id="update-note" role="status">The app looks for a new version once a day.</p>
             <div class="settings-actions"><a class="pill-button primary" id="update-download" target="_blank" rel="noopener noreferrer" hidden>Download update</a><button class="pill-button android-only" id="update-check" type="button">Check now</button><a class="pill-button primary web-only" data-android-app target="_blank" rel="noopener">Get the Android app</a></div>
+            <h2>Redeem a code</h2>
+            <p class="settings-intro">Some skins and environments are locked. A code opens them.</p>
+            <form class="redeem" id="redeem"><input id="redeem-code" type="text" maxlength="40" placeholder="Code" aria-label="Code" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button class="pill-button" type="submit">Redeem</button></form>
+            <p class="settings-intro" id="redeem-note" role="status"></p>
+            <div class="settings-actions"><button class="pill-button primary" id="redeem-wear" type="button" hidden>Put them on</button></div>
           </article>
         </div>
       </section>
