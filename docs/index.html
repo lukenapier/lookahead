@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-BLKK8zVY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-oYxncjv7.css">
+  <script type="module" crossorigin src="./assets/index-pWnVz85s.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DlQmsZJp.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -790,6 +790,13 @@
     <section class="sheet alg-picker" role="dialog" aria-modal="true" aria-label="Choose an algorithm">
       <button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button>
       <div id="algorithm-list"></div>
+    </section>
+  </div>
+  <div class="sheet-backdrop" id="train-list-sheet" hidden>
+    <section class="sheet alg-picker list-picker" role="dialog" aria-modal="true" aria-label="Pick your algorithms">
+      <button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button>
+      <div id="train-list-book"></div>
+      <div class="list-bar"><b id="train-list-count" role="status"></b><button class="pill-button" id="train-list-clear" type="button">Clear</button><button class="pill-button" id="train-list-all" type="button"></button><button class="start-button" data-close-sheet type="button">Done</button></div>
     </section>
   </div>
   <div class="sheet-backdrop" id="alg-edit-sheet" hidden>
