@@ -8,8 +8,8 @@
   <title>Lookahead: Smart Cube Trainer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
-  <script type="module" crossorigin src="./assets/index-D9QsEhg5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BWsrV8Ut.css">
+  <script type="module" crossorigin src="./assets/index-BLKK8zVY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oYxncjv7.css">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -174,10 +174,10 @@
             <p class="result-skip" id="result-skip"></p>
             <div class="time-card"><div class="solve-result-time" id="result-time">00:00.000</div></div>
             <div class="solve-result-stats" id="result-metric-strip">
-              <div><small>Steps</small><b id="result-steps">—</b></div>
-              <div><small>TPS</small><b id="result-tps">—</b></div>
-              <div><small>Fluency</small><b id="result-fluency">—</b></div>
-              <div title="Seconds lost to pauses"><small>Pauses</small><b id="result-paused">—</b></div>
+              <div><small><button type="button" class="about-number" data-about="steps">Steps</button></small><b id="result-steps">—</b></div>
+              <div><small><button type="button" class="about-number" data-about="tps">TPS</button></small><b id="result-tps">—</b></div>
+              <div><small><button type="button" class="about-number" data-about="fluency">Fluency</button></small><b id="result-fluency">—</b></div>
+              <div title="Seconds lost to pauses"><small><button type="button" class="about-number" data-about="paused">Pauses</button></small><b id="result-paused">—</b></div>
             </div>
             <p class="result-focus" id="result-focus" hidden></p>
             <p class="result-save"><span id="result-save-status">Saved locally</span> · <span id="result-mode">WCA RESULT</span> · <span id="result-title">Solve complete</span></p>
@@ -222,11 +222,11 @@
             <div class="profile-body">
               <button class="rating" id="rating" type="button"><span class="rating-head"><b id="rating-number">—</b><small id="rating-label">Overall rating</small></span><span id="rating-chart"></span></button>
               <dl class="profile-stats">
-                <div><dt>Average</dt><dd id="profile-average">—</dd></div>
-                <div><dt>Best</dt><dd id="profile-pb">—</dd></div>
-                <div><dt>TPS</dt><dd id="profile-tps">—</dd></div>
-                <div><dt>Steps</dt><dd id="profile-steps">—</dd></div>
-                <div><dt>Fluency</dt><dd id="profile-fluency">—</dd></div>
+                <div><dt><button type="button" class="about-number" data-about="mean">Average</button></dt><dd id="profile-average">—</dd></div>
+                <div><dt><button type="button" class="about-number" data-about="best">Best</button></dt><dd id="profile-pb">—</dd></div>
+                <div><dt><button type="button" class="about-number" data-about="tps">TPS</button></dt><dd id="profile-tps">—</dd></div>
+                <div><dt><button type="button" class="about-number" data-about="steps">Steps</button></dt><dd id="profile-steps">—</dd></div>
+                <div><dt><button type="button" class="about-number" data-about="fluency">Fluency</button></dt><dd id="profile-fluency">—</dd></div>
               </dl>
             </div>
           </div>
@@ -236,35 +236,14 @@
           <div class="average-row"><span>AO5 <b id="snapshot-ao5">—</b></span><span>AO12 <b id="snapshot-ao12">—</b></span><span>AO50 <b id="snapshot-ao50">—</b></span><em id="solve-total-label">0 solves</em><button class="record-ai" id="open-reports" type="button">AI reports</button></div>
           <div class="solve-table-wrap"><table class="record-table"><thead><tr id="record-head"></tr></thead><tbody id="solve-table-body"></tbody></table><button class="pill-button record-more" id="record-more" type="button" hidden></button></div>
         </section>
-        <section class="profile-tab-panel table-sheet" id="profile-tab-career" hidden>
-          <div class="career-scroll">
-            <div class="career-grid">
-              <div><b id="career-pb">—</b><small>Best</small></div>
-              <div><b id="career-average">—</b><small>Average</small></div>
-              <div><b id="career-count">—</b><small>WCA solves</small></div>
-              <div><b id="career-ao3">—</b><small>Best AO3</small></div>
-              <div><b id="career-ao5">—</b><small>Best AO5</small></div>
-              <div><b id="career-ao10">—</b><small>Best AO10</small></div>
-              <div><b id="career-ao50">—</b><small>Best AO50</small></div>
-              <div><b id="career-ao100">—</b><small>Best AO100</small></div>
-              <div><b id="career-days">—</b><small>Days practiced</small></div>
-              <div><b id="career-row">—</b><small>Days in a row</small></div>
-              <div><b id="career-practice">—</b><small>Practice solves</small></div>
-              <div><b id="career-steps">—</b><small>Average steps</small></div>
-              <div><b id="career-tps">—</b><small>Average TPS</small></div>
-              <div><b id="career-fluency">—</b><small>Average fluency</small></div>
-            </div>
-            <h3>RECENT WCA TIMES</h3><div class="chart-wrap" id="solve-chart"></div>
-            <h3>MY CUBE</h3><div id="career-cubes" class="career-cube-list"></div>
-          </div>
-        </section>
+        <section class="profile-tab-panel table-sheet" id="profile-tab-stats" hidden><div class="st-box" id="stats-box"></div></section>
         <section class="profile-tab-panel table-sheet" id="profile-tab-analysis" hidden><div class="career-scroll" id="weak-points"></div></section>
         <section class="profile-tab-panel table-sheet" id="profile-tab-cases" hidden><div class="career-scroll" id="case-stats"></div></section>
         <section class="profile-tab-panel table-sheet" id="profile-tab-reports" hidden><div class="average-row"><button class="record-ai" id="close-reports" type="button">‹ Record</button><b>AI reports</b><span class="report-asks">Report about <button class="record-ai" type="button" data-report-now="week">This week</button><button class="record-ai" type="button" data-report-now="year">This year</button></span></div><div class="career-scroll" id="ai-reports"></div></section>
         <div class="profile-tabs" role="tablist" aria-label="Player profile sections">
           <button class="profile-tab active" data-profile-tab="overview" role="tab" aria-selected="true">OVERVIEW</button>
           <button class="profile-tab" data-profile-tab="record" role="tab" aria-selected="false">RECORD</button>
-          <button class="profile-tab" data-profile-tab="career" role="tab" aria-selected="false">CAREER</button>
+          <button class="profile-tab" data-profile-tab="stats" role="tab" aria-selected="false">STATS</button>
           <button class="profile-tab" data-profile-tab="analysis" role="tab" aria-selected="false">ANALYSIS</button>
           <button class="profile-tab" data-profile-tab="cases" role="tab" aria-selected="false">CASES</button>
         </div>
@@ -795,6 +774,12 @@
     <section class="sheet share-window" role="dialog" aria-modal="true" aria-label="Share this solve"><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button><div id="share-box"></div></section>
   </div>
 
+  <div class="sheet-backdrop" id="stat-sheet" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="stat-sheet-title">
+      <div class="sheet-head"><h2 id="stat-sheet-title"></h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
+      <div id="stat-sheet-box"></div>
+    </section>
+  </div>
   <div class="sheet-backdrop" id="rating-sheet" hidden>
     <section class="sheet" role="dialog" aria-modal="true" aria-label="Your rating">
       <div class="sheet-head"><h2>Your rating</h2><button class="sheet-close" data-close-sheet type="button" aria-label="Close">×</button></div>
